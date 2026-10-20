@@ -1,4 +1,3 @@
-import { IntroDialog } from "@/components/intro-dialog";
 import { solutions } from "@/lib/site";
 
 export function Hero() {
@@ -29,7 +28,6 @@ export function Hero() {
                 Explore our solutions <span aria-hidden="true">↓</span>
               </a>
             </div>
-            <IntroDialog />
           </div>
           <div className="hero-visual" aria-hidden="true">
             <div className="hub">

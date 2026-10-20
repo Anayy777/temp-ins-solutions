@@ -1,3 +1,4 @@
+import { Intro } from "@/components/intro";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { Hero } from "@/components/sections/hero";
@@ -12,6 +13,7 @@ import { Impact } from "@/components/sections/impact";
 export default function Home() {
   return (
     <>
+      <Intro />
       <a className="skip-link" href="#main-content">
         Skip to content
       </a>
