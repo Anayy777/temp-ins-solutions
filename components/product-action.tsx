@@ -1,5 +1,6 @@
 "use client";
 import { useRef } from "react";
+
 export function ProductAction({
   name,
   href,
@@ -23,10 +24,10 @@ export function ProductAction({
   return (
     <>
       <button className="text-link" onClick={() => dialog.current?.showModal()}>
-        Explore {name} <span aria-hidden="true">↗</span>
+        Learn about {name} <span aria-hidden="true">→</span>
       </button>
       <dialog
-        aria-label="EnterpriseAI is in development"
+        aria-label={`${name} is in development`}
         className="product-dialog"
         ref={dialog}
         onClick={(e) => {
@@ -37,19 +38,19 @@ export function ProductAction({
           <span className="eyebrow">WHAT’S NEXT</span>
           <h2>Intelligence in the making.</h2>
           <p>
-            EnterpriseAI is currently in development. Talk to our team about
-            your enterprise AI needs while we prepare for launch.
+            {name} is currently in development. Talk to our team about your
+            enterprise AI needs while we prepare for launch.
           </p>
           <a
             className="button"
             href="#contact"
             onClick={() => dialog.current?.close()}
           >
-            Talk to our team ↗
+            Talk to our team <span aria-hidden="true">→</span>
           </a>
           <button
             className="dialog-close"
-            aria-label="Close EnterpriseAI information"
+            aria-label={`Close ${name} information`}
             onClick={() => dialog.current?.close()}
           >
             ✕

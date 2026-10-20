@@ -1,30 +1,37 @@
 export const company = {
   name: "Insight Buzz",
+  url: "https://www.insightbuzz.in",
   copyrightYear: 2026,
   email: "info@insightbuzz.in",
   phone: "+91 9971933677",
   telephone: "+919971933677",
   locations: "Delhi, Mumbai",
   linkedin: "https://www.linkedin.com/company/insightbuzz/",
+  tagline: "Enterprise AI, communication and adtech, under one roof.",
   about:
     "Driven by insight and energized by the buzz of the digital world, we are a diverse team passionate about all things digital. We help organizations define their goals and bring our expertise in Media, Communication, and Technology to life.",
 };
+
 export const navigation = [
   ["About", "#about"],
-  ["Why IB", "#why-ib"],
+  ["Why us", "#why-us"],
   ["Solutions", "#solutions"],
-  ["Products", "#products"],
-];
+  ["Contact", "#contact"],
+] as const;
+
 export const policies = [
   ["Cookies Policy", "https://www.insightbuzz.in/cookies.html"],
   ["Privacy Policy", "https://www.insightbuzz.in/privacy.html"],
   ["Terms & Conditions", "https://www.insightbuzz.in/termsCondition.html"],
-];
+] as const;
+
 export const solutions = [
   {
     id: "enterprise-ai",
     category: "Enterprise AI Solutions",
+    pillar: "Intelligence",
     product: "EnterpriseAI",
+    status: "In development",
     headline: "Transform enterprise data into intelligence.",
     short: "Bring clarity to complexity.",
     description:
@@ -44,7 +51,9 @@ export const solutions = [
   {
     id: "communication",
     category: "Communication Solutions",
+    pillar: "Conversation",
     product: "BuzzConnect",
+    status: "Live",
     headline: "One platform. Every conversation.",
     short: "Make every conversation count.",
     description:
@@ -64,7 +73,9 @@ export const solutions = [
   {
     id: "adtech",
     category: "Adtech Solutions",
+    pillar: "Reach",
     product: "BuzzServe",
+    status: "Live",
     headline: "Technology that connects brands with audiences.",
     short: "Reach the right audience.",
     description:
@@ -81,7 +92,24 @@ export const solutions = [
     ],
     href: "https://buzzserve.ai/",
   },
-];
+] as const;
+
+/** Differentiators are drawn only from facts already on the site. */
+export const differentiators = [
+  {
+    title: "Three disciplines, one team",
+    text: "AI, communication and advertising planned together, so data, conversations and reach inform each other.",
+  },
+  {
+    title: "Products we build and run",
+    text: "BuzzConnect and BuzzServe are our own platforms, so you work with the people who maintain the technology.",
+  },
+  {
+    title: "Goals first, tools second",
+    text: "We start from your business objectives and bring in the channels and technology that serve them.",
+  },
+] as const;
+
 export const partners = [
   ["RailTel", "railtel"],
   ["Jio", "jio"],
@@ -93,10 +121,26 @@ export const partners = [
   ["Paytm", "paytm"],
   ["NFDC", "nfdc"],
   ["BIS", "bis"],
-];
+] as const;
+
 export const statistics = [
   ["4.9", "Ratings Achieved"],
   ["100+", "Solutions Delivered"],
   ["50+", "Satisfied Clients"],
   ["10+", "Countries Served"],
-];
+] as const;
+
+/** Add real, approved case studies here; the section renders only when non-empty. */
+export const caseStudies: readonly {
+  client: string;
+  title: string;
+  summary: string;
+  href?: string;
+}[] = [];
+
+export const interests = [
+  "Enterprise AI",
+  "Communication (BuzzConnect)",
+  "Adtech (BuzzServe)",
+  "Something else",
+] as const;

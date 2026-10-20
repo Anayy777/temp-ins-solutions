@@ -1,15 +1,23 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import { Manrope } from "next/font/google";
+import { company } from "@/lib/site";
 import "./globals.css";
+
+const font = Manrope({
+  subsets: ["latin"],
+  variable: "--font-sans",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.insightbuzz.in"),
-  title: "Insight Buzz | Enterprise AI, Communication & Adtech Solutions",
+  metadataBase: new URL(company.url),
+  title: "Insight Buzz | Enterprise AI, Communication & Adtech",
   description:
-    "One hub. Endless possibilities. Explore Enterprise AI, BuzzConnect communication solutions and BuzzServe adtech solutions with Insight Buzz.",
+    "Insight Buzz brings Enterprise AI, BuzzConnect communication and BuzzServe adtech together, helping organizations turn data into intelligence and campaigns into reach.",
   alternates: { canonical: "/" },
   openGraph: {
-    title: "Insight Buzz — One hub. Endless possibilities.",
-    description:
-      "Enterprise AI. Communication. Adtech. Technology built around your next move.",
+    title: "Insight Buzz: Enterprise AI, Communication & Adtech",
+    description: company.tagline,
     url: "/",
     siteName: "Insight Buzz",
     type: "website",
@@ -24,14 +32,34 @@ export const metadata: Metadata = {
   },
   twitter: { card: "summary_large_image", images: ["/media/social.png"] },
 };
+
+export const viewport: Viewport = { themeColor: "#6528a4" };
+
+const organization = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: company.name,
+  url: company.url,
+  logo: `${company.url}/media/logo.png`,
+  email: company.email,
+  telephone: company.telephone,
+  sameAs: [company.linkedin],
+};
+
 export default function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
-      <body>{children}</body>
+    <html lang="en" className={font.variable}>
+      <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organization) }}
+        />
+        {children}
+      </body>
     </html>
   );
 }

@@ -19,3 +19,10 @@ Reviewed 20 October 2026.
 ## Integration boundaries
 
 No contact backend, analytics, authentication, booking integration or tracking cookies have been added. Intro state uses tab-scoped sessionStorage. Existing policy pages remain hosted on the current website; preserve these URLs or migrate their approved content when replacing that site's hosting.
+
+## Revision notes (dev branch)
+
+- Intro video is now opt-in ("Watch our 10-second intro" in the hero). It has an audio track; captions/transcript still need to be authored by the owner (add a `<track>` to `components/intro-dialog.tsx`).
+- Contact form posts to a Server Action. Delivery uses Resend when `RESEND_API_KEY` and `CONTACT_FROM_EMAIL` (optionally `CONTACT_TO_EMAIL`) are set; otherwise visitors get a prefilled `mailto:` link.
+- The faint "Lorem ipsum" in the adtech artwork was blurred out of `public/media/solution-3.webp`; regenerate the artwork when possible.
+- Owner review needed: the 4.9 rating (no source), partner logo usage/permissions, and the "Why us" differentiators copy. `caseStudies` in `lib/site.ts` is empty; the section appears once approved entries are added.
