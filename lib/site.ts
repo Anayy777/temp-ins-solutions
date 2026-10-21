@@ -112,15 +112,15 @@ export const differentiators = [
 
 export const partners = [
   ["RailTel", "railtel"],
-  ["Jio", "jio"],
-  ["Meta", "meta"],
-  ["Amazon Prime", "amazon-prime"],
-  ["JioHotstar", "jiohotstar"],
-  ["MX Player", "mx-player"],
-  ["IRCTC", "irctc"],
-  ["Paytm", "paytm"],
+  ["Jio", "jio-2"],
+  ["Meta", "meta-2"],
+  ["Amazon Prime", "amazon-prime-2"],
+  ["JioHotstar", "jio-hotstar-2"],
+  ["MX Player", "mx-player-2"],
+  ["IRCTC", "irctc-2"],
+  ["Paytm", "paytm-2"],
   ["NFDC", "nfdc"],
-  ["BIS", "bis"],
+  ["BIS", "bis-2"],
 ] as const;
 
 export const statistics = [
