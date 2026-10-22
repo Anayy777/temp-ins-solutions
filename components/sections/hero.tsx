@@ -1,4 +1,4 @@
-import { solutions } from "@/lib/site";
+import { HeroHub } from "@/components/hero-hub";
 
 export function Hero() {
   return (
@@ -29,17 +29,8 @@ export function Hero() {
               </a>
             </div>
           </div>
-          <div className="hero-visual" aria-hidden="true">
-            <div className="hub">
-              <span className="hub-core">Insight Buzz</span>
-              {solutions.map((s, i) => (
-                <a key={s.id} href={`#${s.id}`} tabIndex={-1} className="hub-node">
-                  <small>0{i + 1}</small>
-                  <strong>{s.pillar}</strong>
-                  <span>{s.product}</span>
-                </a>
-              ))}
-            </div>
+          <div className="hero-visual">
+            <HeroHub />
           </div>
         </div>
       </div>

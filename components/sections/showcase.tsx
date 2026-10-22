@@ -11,13 +11,9 @@ import {
   useTransform,
   type MotionValue,
 } from "motion/react";
-import { solutions } from "@/lib/site";
+import { ProductLink, useOrderedProducts } from "@/components/product-selection";
+import type { Product } from "@/lib/product-order";
 
-type Solution = (typeof solutions)[number];
-
-/** Showcase order; the detailed Solutions section keeps its own order. */
-const order = ["adtech", "enterprise-ai", "communication"];
-const scenes = order.map((id) => solutions.find((s) => s.id === id)!);
 type Range = [number, number];
 
 /*
@@ -43,7 +39,7 @@ function Scene({
   index,
   progress,
 }: {
-  solution: Solution;
+  solution: Product;
   index: number;
   progress: MotionValue<number>;
 }) {
@@ -113,6 +109,8 @@ function StepBar({ progress, span }: { progress: MotionValue<number>; span: Rang
 export function Showcase() {
   const track = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
+  // Shares the visitor's chosen order with the product descriptions below.
+  const scenes = useOrderedProducts();
 
   // Entrance: from the section's top meeting the bottom of the screen until it pins.
   const { scrollYProgress: rawEnter } = useScroll({
@@ -164,7 +162,9 @@ export function Showcase() {
                 style={{ rotateX, scale: frameScale, opacity: frameOpacity }}
               >
                 {scenes.map((s, i) => (
-                  <Scene key={s.id} solution={s} index={i} progress={progress} />
+                  // Keyed by slot too: a reorder remounts the scene so its
+                  // scroll ranges are rebuilt rather than reused.
+                  <Scene key={`${i}-${s.id}`} solution={s} index={i} progress={progress} />
                 ))}
               </motion.div>
               <div className="showcase-bar">
@@ -183,9 +183,9 @@ export function Showcase() {
                     </li>
                   ))}
                 </ol>
-                <a className="showcase-explore" href={`#${current.id}`}>
+                <ProductLink className="showcase-explore" id={current.id}>
                   Explore {current.product} <span aria-hidden="true">→</span>
-                </a>
+                </ProductLink>
               </div>
             </div>
           </div>
@@ -215,9 +215,9 @@ export function Showcase() {
                 <h3>{s.showcase.title}</h3>
                 <p className="showcase-card-sub">{s.showcase.subtitle}</p>
                 <p>{s.showcase.body}</p>
-                <a className="showcase-explore" href={`#${s.id}`}>
+                <ProductLink className="showcase-explore" id={s.id}>
                   Explore {s.product} <span aria-hidden="true">→</span>
-                </a>
+                </ProductLink>
               </div>
             </motion.article>
           ))}

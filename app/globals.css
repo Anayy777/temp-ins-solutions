@@ -282,6 +282,13 @@ dd {
   border: 1px solid var(--line);
   border-radius: 10px;
   padding: 18px 20px;
+  width: 100%;
+  text-align: left;
+}
+.hub-node[aria-pressed="true"] {
+  border-color: var(--purple);
+  background: #faf7fd;
+  box-shadow: inset 3px 0 0 var(--purple);
 }
 .hub-node::before {
   content: "";
@@ -497,28 +504,7 @@ dd {
   object-fit: contain;
 }
 
-/* Solutions */
-.solution {
-  border-top: 1px solid var(--line);
-  padding: 36px 0 64px;
-}
-.solution:last-child {
-  padding-bottom: 0;
-}
-.solution-heading {
-  display: flex;
-  gap: 16px;
-  align-items: center;
-  margin-bottom: 28px;
-}
-.solution-heading .eyebrow {
-  margin: 0;
-}
-.solution-number {
-  font-size: 13px;
-  color: var(--muted);
-  font-variant-numeric: tabular-nums;
-}
+/* Shared product details */
 .status {
   margin-left: auto;
   font-size: 12px;
@@ -531,54 +517,6 @@ dd {
 }
 .status[data-live] {
   background: #eee7f5;
-}
-.solution-layout {
-  display: grid;
-  grid-template-columns: 1.15fr 1fr;
-  gap: 56px;
-  align-items: center;
-}
-.solution-layout.reversed {
-  grid-template-columns: 1fr 1.15fr;
-}
-.reversed .solution-visual {
-  order: 2;
-}
-.solution-visual {
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  overflow: hidden;
-  background: #f6f3f9;
-}
-.solution-visual > img {
-  width: 100%;
-  aspect-ratio: 16/9;
-  object-fit: cover;
-}
-.image-caption {
-  padding: 14px 20px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--deep);
-}
-.image-caption > span:last-child {
-  font-size: 12px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  font-weight: 500;
-  color: var(--muted);
-}
-.solution-copy h3 {
-  font-size: 32px;
-  line-height: 1.2;
-  margin-bottom: 18px;
-}
-.solution-copy > p {
-  font-size: 16px;
-  margin-bottom: 22px;
 }
 .offerings {
   display: grid;
@@ -830,6 +768,165 @@ dd {
   background: #eee7f5;
   color: var(--purple);
   font-size: 15px;
+}
+
+/* Product briefs */
+.briefs {
+  background: var(--wash);
+}
+/* The pinned distance is everything past the first screen (200vh here). */
+.briefs-track {
+  position: relative;
+  height: 300vh;
+}
+.briefs-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  padding-top: var(--header-h);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.briefs-heading {
+  text-align: center;
+  padding: 44px 0 30px;
+}
+.briefs-heading .eyebrow {
+  margin-bottom: 12px;
+}
+.briefs-heading h2 {
+  font-size: clamp(30px, 3vw, 44px);
+}
+.briefs-grid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid var(--line);
+}
+.briefs-grid .brief {
+  position: relative;
+  border-left: 1px solid var(--line);
+  padding: 30px clamp(20px, 2.4vw, 36px) 0;
+}
+.briefs-grid .brief:last-child {
+  border-right: 1px solid var(--line);
+}
+/* Each rule fills purple as its column rises; the leading one stays strongest. */
+.brief-line {
+  position: absolute;
+  left: -1px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--purple);
+  transform-origin: top;
+  opacity: 0.3;
+  transition: opacity 0.3s;
+}
+.brief[data-active] .brief-line {
+  opacity: 1;
+}
+.brief-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.brief-thumb {
+  position: relative;
+  flex: none;
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--deep);
+}
+.brief-thumb img {
+  object-fit: cover;
+  object-position: right center;
+}
+.brief-label {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.brief-num {
+  color: var(--purple);
+}
+.brief h3 {
+  font-size: clamp(20px, 1.7vw, 24px);
+  line-height: 1.25;
+  margin-bottom: 12px;
+}
+.brief-product {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0;
+  color: var(--purple);
+}
+.brief p {
+  font-size: 15px;
+  margin-bottom: 14px;
+}
+.brief .offerings {
+  margin-bottom: 8px;
+}
+.brief .offerings li {
+  padding: 8px 0;
+  font-size: 13px;
+}
+.briefs-stack {
+  display: none;
+}
+@media (max-width: 899px), (max-height: 699px), (prefers-reduced-motion: reduce) {
+  .briefs-track {
+    height: auto;
+  }
+  .briefs-sticky {
+    position: static;
+    height: auto;
+    padding-top: 0;
+    overflow: visible;
+  }
+  .briefs-heading {
+    padding: 72px 0 28px;
+  }
+  .briefs-grid {
+    display: none;
+  }
+  .briefs-stack {
+    display: block;
+    padding-bottom: 72px;
+  }
+  .briefs-stack ol {
+    display: grid;
+    gap: 16px;
+  }
+  .brief-card {
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: #fff;
+    padding: 26px 24px 22px;
+  }
+}
+@media (min-width: 900px) {
+  .briefs-stack ol {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+@media (max-width: 899px) {
+  .briefs-heading {
+    text-align: left;
+  }
 }
 
 /* Solutions showcase */
@@ -1221,13 +1318,6 @@ html:has(.intro:not(.is-closing)) {
   .about-layout {
     gap: 55px;
   }
-  .solution-layout,
-  .solution-layout.reversed {
-    gap: 32px;
-  }
-  .solution-copy h3 {
-    font-size: 28px;
-  }
   .contact-layout {
     gap: 40px;
   }
@@ -1307,14 +1397,6 @@ html:has(.intro:not(.is-closing)) {
     flex-direction: column;
     gap: 18px;
   }
-  .solution-layout,
-  .solution-layout.reversed {
-    grid-template-columns: 1fr;
-    gap: 24px;
-  }
-  .reversed .solution-visual {
-    order: 0;
-  }
   .partner-heading {
     align-items: flex-start;
     flex-direction: column;
@@ -1392,16 +1474,6 @@ html:has(.intro:not(.is-closing)) {
   }
   .partners-section {
     padding: 40px 0;
-  }
-  .solution {
-    padding: 28px 0 44px;
-  }
-  .solution-heading {
-    flex-wrap: wrap;
-    gap: 8px 12px;
-  }
-  .solution-copy h3 {
-    font-size: 26px;
   }
   .offerings {
     column-gap: 14px;

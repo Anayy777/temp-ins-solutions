@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { ProductLink } from "@/components/product-selection";
 import { company, policies, solutions } from "@/lib/site";
 
 export function Footer() {
@@ -33,9 +34,9 @@ export function Footer() {
           <div>
             <h2>Services</h2>
             {solutions.map((item) => (
-              <a key={item.id} href={`#${item.id}`}>
+              <ProductLink key={item.id} id={item.id}>
                 {item.category}
-              </a>
+              </ProductLink>
             ))}
           </div>
           <div>
