@@ -14,6 +14,10 @@ import {
 import { solutions } from "@/lib/site";
 
 type Solution = (typeof solutions)[number];
+
+/** Showcase order; the detailed Solutions section keeps its own order. */
+const order = ["adtech", "enterprise-ai", "communication"];
+const scenes = order.map((id) => solutions.find((s) => s.id === id)!);
 type Range = [number, number];
 
 /*
@@ -139,7 +143,7 @@ export function Showcase() {
     window.scrollTo({ top: top + holds[index] * (el.offsetHeight - window.innerHeight) });
   }
 
-  const current = solutions[active];
+  const current = scenes[active];
 
   return (
     <MotionConfig reducedMotion="user">
@@ -159,13 +163,13 @@ export function Showcase() {
                 className="showcase-frame"
                 style={{ rotateX, scale: frameScale, opacity: frameOpacity }}
               >
-                {solutions.map((s, i) => (
+                {scenes.map((s, i) => (
                   <Scene key={s.id} solution={s} index={i} progress={progress} />
                 ))}
               </motion.div>
               <div className="showcase-bar">
                 <ol className="showcase-steps">
-                  {solutions.map((s, i) => (
+                  {scenes.map((s, i) => (
                     <li key={s.id}>
                       <button
                         type="button"
@@ -189,7 +193,7 @@ export function Showcase() {
 
         {/* Small screens and reduced motion: readable copy beside cropped artwork. */}
         <div className="container showcase-stack">
-          {solutions.map((s, i) => (
+          {scenes.map((s, i) => (
             <motion.article
               className="showcase-card"
               key={s.id}
