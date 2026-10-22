@@ -774,10 +774,10 @@ dd {
 .briefs {
   background: var(--wash);
 }
-/* The pinned distance is everything past the first screen (200vh here). */
+/* The pinned distance is everything past the first screen (180vh here). */
 .briefs-track {
   position: relative;
-  height: 300vh;
+  height: 280vh;
 }
 .briefs-sticky {
   position: sticky;

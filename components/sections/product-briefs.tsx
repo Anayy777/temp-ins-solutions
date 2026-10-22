@@ -3,12 +3,10 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import {
   MotionConfig,
-  animate,
   motion,
   useMotionValueEvent,
   useScroll,
-  useTransform,
-  type MotionValue,
+  type Variants,
 } from "motion/react";
 import { ProductAction } from "@/components/product-action";
 import {
@@ -18,47 +16,49 @@ import {
 } from "@/components/product-selection";
 import { isProductId, type Product } from "@/lib/product-order";
 
-type Range = [number, number];
-
 /*
- * Scroll timeline of the pinned columns, as fractions of the pinned distance.
- * Like a staircase, each column starts rising while the one before it settles,
- * and stays in place once it arrives. The last stretch holds all three.
+ * The section pins like the image showcase above it. While pinned, the columns
+ * rise on their own like a staircase (seconds), so they never stall when the
+ * visitor stops scrolling. Scrolling faster than that brings each column in
+ * by its point in the pinned distance at the latest, so nothing is skipped.
  */
-const entrances: Range[] = [
-  [0, 0.3],
-  [0.27, 0.57],
-  [0.54, 0.84],
-];
+const rise = 1.6;
+const stagger = 1.1;
+const ease = [0.22, 1, 0.36, 1] as const;
+const forceAt = [0, 0.3, 0.6];
+
+const body: Variants = {
+  hidden: { y: 140, opacity: 0, transition: { duration: 0 } },
+  shown: { y: 0, opacity: 1, transition: { duration: rise, ease } },
+};
+const line: Variants = {
+  hidden: { scaleY: 0, transition: { duration: 0 } },
+  shown: { scaleY: 1, transition: { duration: rise, ease } },
+};
 
 function Brief({
   product,
   index,
-  progress,
+  visible,
   active,
 }: {
   product: Product;
   index: number;
-  progress: MotionValue<number>;
+  visible: boolean;
   active: boolean;
 }) {
-  const [from, to] = entrances[index];
-  const y = useTransform(progress, [from, to], ["68vh", "0vh"]);
-  // A function rather than ranges: Motion hands range-based opacity to the
-  // browser's scroll timeline, which ignores this section's scroll offsets.
-  const fadeEnd = from + (to - from) * 0.45;
-  const opacity = useTransform(progress, (v) =>
-    Math.min(1, Math.max(0, (v - from) / (fadeEnd - from))),
-  );
-  const line = useTransform(progress, [from, to], [0, 1]);
-
   return (
-    <li className="brief" data-active={active || undefined}>
-      <motion.span className="brief-line" style={{ scaleY: line }} aria-hidden="true" />
-      <motion.div className="brief-body" style={{ y, opacity }}>
+    <motion.li
+      className="brief"
+      data-active={active || undefined}
+      initial="hidden"
+      animate={visible ? "shown" : "hidden"}
+    >
+      <motion.span className="brief-line" variants={line} aria-hidden="true" />
+      <motion.div className="brief-body" variants={body}>
         <BriefContent product={product} index={index} />
       </motion.div>
-    </li>
+    </motion.li>
   );
 }
 
@@ -93,21 +93,49 @@ function BriefContent({ product, index }: { product: Product; index: number }) {
 
 export function ProductBriefs() {
   const track = useRef<HTMLDivElement>(null);
+  const grid = useRef<HTMLOListElement>(null);
   const section = useRef<HTMLElement>(null);
-  const [active, setActive] = useState(0);
+  /** How many columns have started rising. */
+  const [shown, setShown] = useState(0);
+  const [settled, setSettled] = useState(false);
   const { request } = useProductSelection();
   const products = useOrderedProducts();
+  const reveal = (count: number) => setShown((s) => Math.max(s, count));
 
+  // 0 while the columns are still below the screen. Start once they are
+  // properly on screen; reset only when the visitor goes back above them, so
+  // coming down again replays the entrance.
+  const { scrollYProgress: reached } = useScroll({
+    target: grid,
+    offset: ["start end", "start start"],
+  });
+  useMotionValueEvent(reached, "change", (v) => {
+    if (v > 0.25) reveal(1);
+    else if (v === 0) {
+      setShown(0);
+      setSettled(false);
+    }
+  });
+
+  // The pinned distance.
   const { scrollYProgress: progress } = useScroll({
     target: track,
     offset: ["start start", "end end"],
   });
-
-  // A column leads once it is halfway up. Only re-render when that changes,
-  // never per scroll frame.
   useMotionValueEvent(progress, "change", (v) => {
-    setActive(Math.max(0, entrances.findLastIndex(([from, to]) => v >= (from + to) / 2)));
+    reveal(forceAt.filter((at) => v > at).length);
   });
+
+  // Each column brings in the next one after the stagger; once all have
+  // landed, the highlight returns to the leading (chosen) product.
+  useEffect(() => {
+    if (shown === 0) return;
+    const timer =
+      shown < products.length
+        ? setTimeout(() => reveal(shown + 1), stagger * 1000)
+        : setTimeout(() => setSettled(true), (rise + 0.4) * 1000);
+    return () => clearTimeout(timer);
+  }, [shown, products.length]);
 
   // Links shared as /#adtech etc. pick that product on arrival.
   useEffect(() => {
@@ -115,36 +143,24 @@ export function ProductBriefs() {
     if (isProductId(id)) selectProduct(id);
   }, []);
 
-  // After a pick (and the reorder it causes), restart the sequence from the
-  // first column's entrance.
+  // After a pick, bring the visitor to the start of the descriptions. The
+  // columns remount in the new order (see their keys) and rise from the start.
   useEffect(() => {
     if (!request) return;
     const el = track.current;
-    const grid = el?.querySelector(".briefs-grid");
-    const pinned = el && grid && getComputedStyle(grid).display !== "none";
+    const pinned = grid.current && getComputedStyle(grid.current).display !== "none";
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (!pinned) {
-      section.current?.scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
+    if (!el || !pinned) {
+      section.current?.scrollIntoView({ behavior: reduce ? "instant" : "smooth" });
       return;
     }
-    const start = el.getBoundingClientRect().top + window.scrollY;
-    const settled = start + entrances[0][1] * (el.offsetHeight - window.innerHeight);
-    window.scrollTo({ top: start, behavior: "instant" });
-    // Glide through the entrance with native scrolling, so scroll stays the
-    // single source of truth; any input from the visitor takes over at once.
-    const glide = animate(start, settled, {
-      duration: 1.4,
-      ease: [0.45, 0, 0.25, 1],
-      onUpdate: (top) => window.scrollTo({ top, behavior: "instant" }),
-    });
-    const stop = () => glide.stop();
-    const events = ["wheel", "touchstart", "keydown", "pointerdown"] as const;
-    events.forEach((e) => window.addEventListener(e, stop, { passive: true, once: true }));
-    return () => {
-      stop();
-      events.forEach((e) => window.removeEventListener(e, stop));
-    };
+    // Jump rather than glide past the long image showcase above.
+    window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY, behavior: "instant" });
+    setShown(1);
+    setSettled(false);
   }, [request]);
+
+  const active = settled ? 0 : shown - 1;
 
   return (
     <MotionConfig reducedMotion="user">
@@ -158,15 +174,14 @@ export function ProductBriefs() {
                 Purposeful technology. <em>Practical possibilities.</em>
               </h2>
             </div>
-            <ol className="container briefs-grid">
+            <ol className="container briefs-grid" ref={grid}>
               {products.map((p, i) => (
-                // Keyed by slot too: a reorder remounts the column so its
-                // scroll ranges are rebuilt rather than reused.
+                // Keyed by the pick too, so a new choice replays every entrance.
                 <Brief
-                  key={`${i}-${p.id}`}
+                  key={`${request}-${i}-${p.id}`}
                   product={p}
                   index={i}
-                  progress={progress}
+                  visible={i < shown}
                   active={active === i}
                 />
               ))}
