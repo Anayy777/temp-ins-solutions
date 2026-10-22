@@ -110,17 +110,18 @@ export const differentiators = [
   },
 ] as const;
 
+/** `scale` optically balances logos whose mark sits in a different amount of whitespace. */
 export const partners = [
-  ["RailTel", "railtel"],
-  ["Jio", "jio-2"],
-  ["Meta", "meta-2"],
-  ["Amazon Prime", "amazon-prime-2"],
-  ["JioHotstar", "jio-hotstar-2"],
-  ["MX Player", "mx-player-2"],
-  ["IRCTC", "irctc-2"],
-  ["Paytm", "paytm-2"],
-  ["NFDC", "nfdc"],
-  ["BIS", "bis-2"],
+  { name: "RailTel", file: "railtel", scale: 1.1 },
+  { name: "Jio", file: "jio-2", scale: 0.95 },
+  { name: "Meta", file: "meta-2", scale: 1.5 },
+  { name: "Amazon Prime", file: "amazon-prime-2", scale: 1 },
+  { name: "JioHotstar", file: "jio-hotstar-2", scale: 0.95 },
+  { name: "MX Player", file: "mx-player-2", scale: 0.9 },
+  { name: "IRCTC", file: "irctc-2", scale: 1.2 },
+  { name: "Paytm", file: "paytm-2", scale: 0.85 },
+  { name: "NFDC", file: "nfdc", scale: 0.9 },
+  { name: "BIS", file: "bis-2", scale: 1.05 },
 ] as const;
 
 export const statistics = [

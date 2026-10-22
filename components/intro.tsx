@@ -87,7 +87,7 @@ export function Intro() {
           muted
           playsInline
           preload="auto"
-          poster="/media/intro-poster.webp"
+          poster="/media/intro-v2-poster.webp"
           aria-hidden="true"
           onTimeUpdate={(e) =>
             setProgress(e.currentTarget.currentTime / (e.currentTarget.duration || 1))
@@ -95,15 +95,15 @@ export function Intro() {
           onEnded={finish}
           onError={finish}
         >
-          <source src="/media/intro.webm" type="video/webm" />
-          <source src="/media/intro.mp4" type="video/mp4" />
+          <source src="/media/intro-v2.webm" type="video/webm" />
+          <source src="/media/intro-v2.mp4" type="video/mp4" />
         </video>
         <div className="intro-top">
           <span>Insight Buzz · Welcome</span>
-          <button className="button secondary" autoFocus onClick={finish}>
-            Skip intro <span aria-hidden="true">→</span>
-          </button>
         </div>
+        <button className="button secondary intro-skip" autoFocus onClick={finish}>
+          Skip intro <span aria-hidden="true">→</span>
+        </button>
         {stalled && (
           <div className="intro-fallback">
             <p>Your introduction to Insight Buzz</p>

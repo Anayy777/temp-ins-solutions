@@ -419,21 +419,81 @@ dd {
   font-size: 14px;
   color: var(--muted);
 }
-.partner-grid {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  column-gap: 40px;
-  row-gap: 24px;
+.partner-marquee {
+  /* Five logos per row, so the gap must stretch a pass past the screen edge
+     to stop the same logo appearing twice at once. */
+  --gap: 290px;
+  /* Durations give ~150px/s on the upper row and ~90px/s on the lower one. */
+  --speed-a: 12s;
+  --speed-b: 22s;
+  --fade: 72px;
+  --row-gap: 30px;
+  --logo-h: 52px;
+  --logo-w: 180px;
+  position: relative;
+  overflow: hidden;
+}
+/* Plain gradients rather than mask-image: a mask would force the whole
+   multi-thousand-pixel row into one offscreen surface, which Firefox drops
+   for a few frames each time the loop restarts. */
+.partner-marquee::before,
+.partner-marquee::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: var(--fade);
+  z-index: 1;
+  pointer-events: none;
+}
+.partner-marquee::before {
+  left: 0;
+  background: linear-gradient(90deg, #fff, #fff0);
+}
+.partner-marquee::after {
+  right: 0;
+  background: linear-gradient(270deg, #fff, #fff0);
+}
+.partner-row {
+  display: flex;
+  width: max-content;
+  gap: var(--gap);
+}
+.partner-row + .partner-row {
+  margin-top: var(--row-gap);
+}
+.partner-track {
+  display: flex;
+  gap: var(--gap);
+  animation: partner-scroll var(--speed-a) linear infinite;
+}
+/* The lower row runs the same keyframes backwards, so it travels right. */
+.partner-row.is-reverse .partner-track {
+  animation-duration: var(--speed-b);
+  animation-direction: reverse;
+}
+/* Let visitors stop the row to read a logo. */
+.partner-marquee:hover .partner-track,
+.partner-marquee:focus-within .partner-track {
+  animation-play-state: paused;
+}
+@keyframes partner-scroll {
+  to {
+    transform: translateX(calc(-100% - var(--gap)));
+  }
 }
 .partner-logo {
-  height: 64px;
+  height: 76px;
+  flex: 0 0 auto;
   display: flex;
   align-items: center;
   justify-content: center;
 }
+/* Every logo is normalised to one optical height, nudged by its own --s. */
 .partner-logo img {
-  width: 135px;
-  height: 52px;
+  height: calc(var(--logo-h) * var(--s, 1));
+  width: auto;
+  max-width: calc(var(--logo-w) * var(--s, 1));
   object-fit: contain;
 }
 
@@ -783,7 +843,8 @@ html:has(.intro:not(.is-closing)) {
   position: fixed;
   inset: 0;
   z-index: 200;
-  background: #eeedef;
+  /* Matches the video's vignetted edges so letterboxing blends in. */
+  background: #d7d7d7;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -819,12 +880,16 @@ html:has(.intro:not(.is-closing)) {
   text-transform: uppercase;
   font-weight: 600;
 }
-.intro-top .button {
+.intro-skip {
+  position: absolute;
+  right: 4%;
+  bottom: 32px;
   background: #fff;
   min-height: 44px;
-  padding: 10px 20px;
+  padding: 10px 22px;
+  border-radius: 999px;
 }
-.intro-top .button:hover {
+.intro-skip:hover {
   background: #eee7f5;
 }
 .intro-fallback {
@@ -925,6 +990,9 @@ html:has(.intro:not(.is-closing)) {
   .container {
     width: calc(100% - 64px);
   }
+  .partner-marquee {
+    --gap: 210px;
+  }
   .navigation {
     gap: 22px;
   }
@@ -957,9 +1025,6 @@ html:has(.intro:not(.is-closing)) {
   }
   .pillar h3 {
     margin-top: 20px;
-  }
-  .partner-grid {
-    grid-template-columns: repeat(3, 1fr);
   }
 }
 @media (max-width: 800px) {
@@ -1056,6 +1121,9 @@ html:has(.intro:not(.is-closing)) {
   .intro-top {
     top: 18px;
   }
+  .intro-skip {
+    bottom: 24px;
+  }
   .intro-top > span {
     font-size: 11px;
     letter-spacing: 0.1em;
@@ -1091,9 +1159,17 @@ html:has(.intro:not(.is-closing)) {
   h2 {
     font-size: 30px;
   }
-  .partner-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 12px 24px;
+  .partner-marquee {
+    --gap: 90px;
+    --speed-a: 9s;
+    --speed-b: 18s;
+    --fade: 28px;
+    --row-gap: 20px;
+    --logo-h: 34px;
+    --logo-w: 118px;
+  }
+  .partner-logo {
+    height: 54px;
   }
   .partners-section {
     padding: 40px 0;
@@ -1165,5 +1241,12 @@ html:has(.intro:not(.is-closing)) {
   .button:hover,
   .hub-node:hover {
     transform: none;
+  }
+  /* The row no longer moves, so let it be scrolled by hand instead. */
+  .partner-marquee {
+    overflow-x: auto;
+  }
+  .partner-track:not(:first-child) {
+    display: none;
   }
 }
