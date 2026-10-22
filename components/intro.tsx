@@ -87,7 +87,7 @@ export function Intro() {
           muted
           playsInline
           preload="auto"
-          poster="/media/intro-v2-poster.webp"
+          poster="/media/intro-v3-poster.webp"
           aria-hidden="true"
           onTimeUpdate={(e) =>
             setProgress(e.currentTarget.currentTime / (e.currentTarget.duration || 1))
@@ -95,8 +95,8 @@ export function Intro() {
           onEnded={finish}
           onError={finish}
         >
-          <source src="/media/intro-v2.webm" type="video/webm" />
-          <source src="/media/intro-v2.mp4" type="video/mp4" />
+          <source src="/media/intro-v3.webm" type="video/webm" />
+          <source src="/media/intro-v3.mp4" type="video/mp4" />
         </video>
         <div className="intro-top">
           <span>Insight Buzz · Welcome</span>

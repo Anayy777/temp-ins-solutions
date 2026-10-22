@@ -861,7 +861,13 @@ html:has(.intro:not(.is-closing)) {
 .intro-video {
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
+}
+/* On tall screens filling would crop the logo, so fit the whole frame instead. */
+@media (max-aspect-ratio: 4 / 3) {
+  .intro-video {
+    object-fit: contain;
+  }
 }
 .intro-top {
   position: absolute;
@@ -919,6 +925,8 @@ html:has(.intro:not(.is-closing)) {
   background: var(--purple);
   transform-origin: left;
   transform: scaleX(0);
+  /* timeupdate only fires ~4 times a second; glide between the updates. */
+  transition: transform 0.25s linear;
 }
 
 /* Utilities and dialogs */

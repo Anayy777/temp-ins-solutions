@@ -22,7 +22,7 @@ No contact backend, analytics, authentication, booking integration or tracking c
 
 ## Revision notes (dev branch)
 
-- Intro video plays automatically on arrival (per manager request), always muted, with a Skip button, Escape to skip, and a fade into the home page. Audio was stripped from `intro-v2.mp4`/`intro-v2.webm` (1080p web encodes of the 4K source kept locally in `assets/`, which is git-ignored). It is shown once per tab session and skipped for `prefers-reduced-motion` users. The video is visual-only, so no captions are required.
+- Intro video plays automatically on arrival (per manager request), always muted, with a Skip button, Escape to skip, and a fade into the home page. Audio was stripped from `intro-v3.mp4`/`intro-v3.webm` (1080p, interpolated from 24 to 60fps, web encodes of the 4K source kept locally in `assets/`, which is git-ignored). It is shown once per tab session and skipped for `prefers-reduced-motion` users. The video is visual-only, so no captions are required.
 - Contact form posts to a Server Action. Delivery uses Resend when `RESEND_API_KEY` and `CONTACT_FROM_EMAIL` (optionally `CONTACT_TO_EMAIL`) are set; otherwise visitors get a prefilled `mailto:` link.
 - The faint "Lorem ipsum" in the adtech artwork was blurred out of `public/media/solution-3.webp`; regenerate the artwork when possible.
 - Owner review needed: the 4.9 rating (no source), partner logo usage/permissions, and the "Why us" differentiators copy. `caseStudies` in `lib/site.ts` is empty; the section appears once approved entries are added.
