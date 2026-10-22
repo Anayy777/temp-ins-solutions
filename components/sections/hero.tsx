@@ -24,7 +24,7 @@ export function Hero() {
               <a className="button" href="#contact">
                 Start a conversation <span aria-hidden="true">→</span>
               </a>
-              <a className="button secondary" href="#solutions">
+              <a className="button secondary" href="#showcase">
                 Explore our solutions <span aria-hidden="true">↓</span>
               </a>
             </div>

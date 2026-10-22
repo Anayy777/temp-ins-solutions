@@ -832,6 +832,217 @@ dd {
   font-size: 15px;
 }
 
+/* Solutions showcase */
+.showcase {
+  padding-top: 88px;
+}
+.showcase-heading {
+  margin-bottom: 8px;
+}
+.showcase-heading h2 {
+  max-width: 720px;
+}
+/* The pinned distance is everything past the first screen (400vh here),
+   about 90vh of scrolling per wipe. */
+.showcase-track {
+  position: relative;
+  height: 500vh;
+}
+.showcase-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  padding: calc(var(--header-h) + 20px) clamp(16px, 3vw, 40px) 18px;
+  container-type: size;
+  display: grid;
+  place-items: center;
+}
+/* Frame plus bar always fit the screen at the images' own 16:9 ratio. */
+.showcase-column {
+  --bar-h: 58px;
+  width: min(100cqw, (100cqh - var(--bar-h) - 16px) * 16 / 9);
+  display: grid;
+  gap: 16px;
+  perspective: 1600px;
+}
+.showcase-frame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: 22px;
+  overflow: hidden;
+  background: var(--deep);
+  transform-origin: 50% 100%;
+  box-shadow: 0 40px 80px -48px #48206d99;
+}
+.showcase-scene,
+.showcase-art,
+.showcase-shade,
+.showcase-edge {
+  position: absolute;
+  inset: 0;
+}
+.showcase-scene {
+  overflow: hidden;
+}
+.showcase-art img {
+  object-fit: cover;
+}
+.showcase-shade {
+  background: #1d0b33;
+  pointer-events: none;
+}
+/* A soft light line rides the mask edge as each scene wipes in. */
+.showcase-edge {
+  pointer-events: none;
+}
+.showcase-edge::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 3px;
+  background: linear-gradient(#ffffff00, #fff 20%, #e6d4fb 80%, #ffffff00);
+  box-shadow: 0 0 28px 8px #c39cf2aa;
+}
+.showcase-bar {
+  height: var(--bar-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+}
+.showcase-steps {
+  display: flex;
+  flex: 1;
+  gap: 10px;
+  max-width: 680px;
+}
+.showcase-steps li {
+  flex: 1;
+}
+.showcase-steps button {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+  padding: 0 2px 6px;
+  border: 0;
+  background: none;
+  text-align: left;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 600;
+}
+.showcase-steps button:hover,
+.showcase-steps button[aria-current] {
+  color: var(--deep);
+}
+.showcase-step-bar {
+  flex: 0 0 100%;
+  height: 3px;
+  margin-bottom: 8px;
+  border-radius: 3px;
+  background: var(--line);
+  overflow: hidden;
+}
+.showcase-step-bar span {
+  display: block;
+  height: 100%;
+  background: var(--purple);
+  transform-origin: left;
+}
+.showcase-step-num {
+  font-size: 12px;
+  color: var(--purple);
+}
+.showcase-explore {
+  flex: none;
+  color: var(--purple);
+  font-size: 14px;
+  font-weight: 700;
+}
+.showcase-explore:hover {
+  color: var(--deep);
+}
+.showcase-stack {
+  display: none;
+}
+@media (max-width: 899px), (max-height: 559px), (prefers-reduced-motion: reduce) {
+  .showcase {
+    padding: 72px 0 24px;
+  }
+  .showcase-heading {
+    margin-bottom: 32px;
+  }
+  .showcase-track {
+    display: none;
+  }
+  .showcase-stack {
+    display: grid;
+    gap: 24px;
+  }
+}
+.showcase-card {
+  display: grid;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--wash);
+}
+/* Right-hand crop of the artwork; the baked-in copy sits outside it. */
+.showcase-card-art {
+  position: relative;
+  aspect-ratio: var(--crop);
+  background: var(--deep);
+}
+.showcase-card-art img {
+  object-fit: cover;
+  object-position: right center;
+}
+.showcase-card-copy {
+  padding: 26px 24px 30px;
+}
+.showcase-card-copy .eyebrow {
+  margin-bottom: 12px;
+}
+.showcase-card h3 {
+  font-size: clamp(28px, 4vw, 40px);
+  line-height: 1.1;
+  color: var(--deep);
+  margin-bottom: 10px;
+}
+.showcase-card-sub {
+  color: var(--ink);
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+.showcase-card-copy p:not(.showcase-card-sub) {
+  margin-bottom: 18px;
+}
+@media (min-width: 700px) {
+  .showcase-card {
+    grid-template-columns: 1fr minmax(0, 0.9fr);
+    align-items: center;
+  }
+  .showcase-card-art {
+    order: 2;
+  }
+  .showcase-card-copy {
+    padding: 36px 40px;
+  }
+}
+@media (min-width: 1100px) {
+  .showcase-card {
+    grid-template-columns: 1fr 420px;
+  }
+  .showcase-card-copy {
+    padding: 48px 64px;
+  }
+}
+
 /* Intro */
 html[data-intro="skip"] .intro {
   display: none;
