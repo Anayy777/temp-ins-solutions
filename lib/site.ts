@@ -38,6 +38,13 @@ export const solutions = [
       "Connect your business data with AI to uncover insights, generate clear reports and make informed decisions.",
     image: "/media/solution-1.webp",
     alt: "EnterpriseAI: enterprise data, conversational insights and AI illustration",
+    showcase: {
+      title: "Enterprise AI",
+      subtitle: "Transform enterprise data into intelligence.",
+      body: "Now talk to your data and bring clarity to complexity. Make every decision count.",
+      // Right-hand crop that keeps the artwork but leaves out the baked-in copy.
+      crop: "4 / 5",
+    },
     offerings: [
       "AI Agents",
       "Enterprise Chatbots",
@@ -60,6 +67,12 @@ export const solutions = [
       "Plan, launch and manage multichannel campaigns through one connected platform, from setup to reporting.",
     image: "/media/solution-2.webp",
     alt: "BuzzConnect communication technology with messaging, voice and RCS illustration",
+    showcase: {
+      title: "Communication Tech",
+      subtitle: "One platform. Every conversation.",
+      body: "Manage messaging, voice and AI-powered communication through BuzzConnect.",
+      crop: "4 / 5",
+    },
     offerings: [
       "SMS / Voice",
       "Cloud Telephony",
@@ -82,6 +95,12 @@ export const solutions = [
       "Bring media planning and campaign data together to track performance, refine targeting and guide your next move.",
     image: "/media/solution-3.webp",
     alt: "Adtech illustration bringing digital advertising, connected TV and transit media together",
+    showcase: {
+      title: "Adtech",
+      subtitle: "Technology that connects brands with audiences.",
+      body: "Manage campaigns across programmatic, OTT, CTV, digital marketing, transit media, DOOH, OOH and more.",
+      crop: "11 / 12",
+    },
     offerings: [
       "OTT & CTV",
       "Programmatic",
