@@ -601,13 +601,6 @@ dd {
   justify-content: center;
 }
 /* Every logo is normalised to one optical height, nudged by its own --s. */
-/* Several logos have white backgrounds baked in; in dark mode every logo sits
-   on a white tile so they read as intentional and keep their brand colours. */
-:root[data-theme="dark"] .partner-logo img {
-  background: #fff;
-  border-radius: 10px;
-  padding: 6px 12px;
-}
 .partner-logo img {
   height: calc(var(--logo-h) * var(--s, 1));
   width: auto;
