@@ -7,23 +7,43 @@ type Partner = (typeof partners)[number];
 function Track({ items, clone }: { items: readonly Partner[]; clone?: boolean }) {
   return (
     <ul className="partner-track" aria-hidden={clone || undefined}>
-      {items.map(({ name, file, scale }) => (
-        <li
-          className="partner-logo"
-          key={file}
-          style={{ "--s": scale } as React.CSSProperties}
-        >
-          <Image
-            src={`/partners/${file}.png`}
-            alt={clone ? "" : name}
-            width={260}
-            height={110}
-            sizes="150px"
-            /* The rows keep moving, so off-screen logos must not pop in late. */
-            loading="eager"
-          />
-        </li>
-      ))}
+      {items.map((partner) => {
+        const { name, file, scale } = partner;
+        const alt = clone ? "" : name;
+        const image = {
+          width: 260,
+          height: 110,
+          sizes: "150px",
+          // The rows keep moving, so off-screen logos must not pop in late.
+          loading: "eager",
+        } as const;
+        return (
+          <li
+            className="partner-logo"
+            key={file}
+            style={{ "--s": scale } as React.CSSProperties}
+          >
+            {"dark" in partner ? (
+              <>
+                <Image
+                  className="logo-light"
+                  src={`/partners/${file}.png`}
+                  alt={alt}
+                  {...image}
+                />
+                <Image
+                  className="logo-dark"
+                  src={`/partners/dark/${file}.png`}
+                  alt={alt}
+                  {...image}
+                />
+              </>
+            ) : (
+              <Image src={`/partners/${file}.png`} alt={alt} {...image} />
+            )}
+          </li>
+        );
+      })}
     </ul>
   );
 }
