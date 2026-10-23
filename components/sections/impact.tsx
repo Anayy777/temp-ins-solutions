@@ -1,18 +1,11 @@
-import { company, statistics } from "@/lib/site";
+import { Statistics } from "@/components/statistics";
+import { company } from "@/lib/site";
 
 export function Impact() {
   return (
     <section className="impact-section" aria-labelledby="impact-title">
       <div className="container">
-        <dl className="statistics">
-          {statistics.map(([value, label]) => (
-            <div key={label}>
-              <dd>{value}</dd>
-              <dt>{label}</dt>
-            </div>
-          ))}
-        </dl>
-        <p className="stats-note">Company-reported figures.</p>
+        <Statistics />
         <div className="impact-cta">
           <span className="eyebrow">Your ambition. Our next conversation.</span>
           <h2 id="impact-title">

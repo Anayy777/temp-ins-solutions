@@ -753,31 +753,44 @@ dd {
 .footer-bottom a {
   padding: 10px 0;
 }
-.social-link {
+.socials {
   display: flex;
-  align-items: center;
-  gap: 9px;
+  gap: 10px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }
-.social-link strong {
+.footer-bottom .social-link {
   display: flex;
   justify-content: center;
   align-items: center;
-  width: 30px;
-  height: 30px;
+  width: 40px;
+  height: 40px;
+  padding: 0;
   border-radius: 50%;
   background: #eee7f5;
   color: var(--purple);
-  font-size: 15px;
+  transition: background 0.2s, color 0.2s;
+}
+.footer-bottom .social-link:hover,
+.footer-bottom .social-link:focus-visible {
+  background: var(--purple);
+  color: #fff;
+}
+.social-link svg {
+  width: 18px;
+  height: 18px;
 }
 
 /* Product briefs */
 .briefs {
   background: var(--wash);
 }
-/* The pinned distance is everything past the first screen (180vh here). */
+/* The pinned distance is everything past the first screen (200vh here); the
+   last 60vh of it ease back into normal scrolling (see usePinExit). */
 .briefs-track {
   position: relative;
-  height: 280vh;
+  height: 300vh;
 }
 .briefs-sticky {
   position: sticky;
@@ -898,6 +911,8 @@ dd {
     overflow: visible;
   }
   .briefs-heading {
+    /* Not pinned here, so the exit drift must not apply. */
+    transform: none !important;
     padding: 72px 0 28px;
   }
   .briefs-grid {
@@ -939,11 +954,12 @@ dd {
 .showcase-heading h2 {
   max-width: 720px;
 }
-/* The pinned distance is everything past the first screen (400vh here),
-   about 90vh of scrolling per wipe. */
+/* The pinned distance is everything past the first screen (440vh here,
+   matching `pinned` in showcase.tsx): about 90vh of scrolling per wipe, and
+   the last 60vh ease back into normal scrolling. */
 .showcase-track {
   position: relative;
-  height: 500vh;
+  height: 540vh;
 }
 /* The stage fills the whole screen below the header. */
 .showcase-sticky {
@@ -1213,6 +1229,21 @@ html:has(.intro:not(.is-closing)) {
   letter-spacing: 0.16em;
   text-transform: uppercase;
   font-weight: 600;
+}
+.intro-sound {
+  min-height: 44px;
+  padding: 10px 20px;
+  border: 1px solid var(--deep);
+  border-radius: 999px;
+  background: #ffffffcc;
+  color: var(--deep);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.intro-sound:hover {
+  background: #fff;
 }
 .intro-skip {
   position: absolute;

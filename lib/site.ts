@@ -6,11 +6,18 @@ export const company = {
   phone: "+91 9971933677",
   telephone: "+91 9971933677",
   locations: "Delhi, Mumbai",
-  linkedin: "https://www.linkedin.com/company/insightbuzz/",
   tagline: "Enterprise AI, communication and adtech, under one roof.",
   about:
     "Driven by insight and energized by the buzz of the digital world, we are a diverse team passionate about all things digital. We help organizations define their goals and bring our expertise in Media, Communication, and Technology to life.",
 };
+
+/** Shown in the footer and listed as the company's profiles for search engines. */
+export const socials = [
+  { name: "LinkedIn", href: "https://www.linkedin.com/company/insightbuzz/" },
+  { name: "Instagram", href: "https://www.instagram.com/insight.buzzz/" },
+  { name: "Facebook", href: "https://www.facebook.com/profile.php?id=61591454266873" },
+  { name: "X", href: "https://x.com/Insightbuzzz" },
+] as const;
 
 export const navigation = [
   ["About", "#about"],

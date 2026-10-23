@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Manrope } from "next/font/google";
-import { company } from "@/lib/site";
+import { company, socials } from "@/lib/site";
 import "./globals.css";
 
 const font = Manrope({
@@ -43,7 +43,7 @@ const organization = {
   logo: `${company.url}/media/logo.png`,
   email: company.email,
   telephone: company.telephone,
-  sameAs: [company.linkedin],
+  sameAs: socials.map((s) => s.href),
 };
 
 export default function RootLayout({
