@@ -8,6 +8,7 @@ import {
   useScroll,
   type Variants,
 } from "motion/react";
+import { usePinExit } from "@/components/pin-exit";
 import { ProductAction } from "@/components/product-action";
 import {
   selectProduct,
@@ -26,6 +27,8 @@ const rise = 1.6;
 const stagger = 1.1;
 const ease = [0.22, 1, 0.36, 1] as const;
 const forceAt = [0, 0.3, 0.6];
+/** The last vh of the pin that ease the columns back into normal scrolling. */
+const exitLength = 60;
 
 const body: Variants = {
   hidden: { y: 140, opacity: 0, transition: { duration: 0 } },
@@ -160,6 +163,7 @@ export function ProductBriefs() {
     setSettled(false);
   }, [request]);
 
+  const exitY = usePinExit(track, exitLength);
   const active = settled ? 0 : shown - 1;
 
   return (
@@ -168,13 +172,13 @@ export function ProductBriefs() {
         {/* Desktop: the heading and column rules stay put while each column rises. */}
         <div className="briefs-track" ref={track}>
           <div className="briefs-sticky">
-            <div className="container briefs-heading">
+            <motion.div className="container briefs-heading" style={{ y: exitY }}>
               <span className="eyebrow">What we do</span>
               <h2 id="briefs-title">
                 Purposeful technology. <em>Practical possibilities.</em>
               </h2>
-            </div>
-            <ol className="container briefs-grid" ref={grid}>
+            </motion.div>
+            <motion.ol className="container briefs-grid" ref={grid} style={{ y: exitY }}>
               {products.map((p, i) => (
                 // Keyed by the pick too, so a new choice replays every entrance.
                 <Brief
@@ -185,7 +189,7 @@ export function ProductBriefs() {
                   active={active === i}
                 />
               ))}
-            </ol>
+            </motion.ol>
           </div>
         </div>
 

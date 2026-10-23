@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { ProductLink } from "@/components/product-selection";
-import { company, policies, solutions } from "@/lib/site";
+import { SocialIcon } from "@/components/social-icon";
+import { company, policies, socials, solutions } from "@/lib/site";
 
 export function Footer() {
   return (
@@ -50,16 +51,22 @@ export function Footer() {
           <span>
             © {company.copyrightYear} Insight Buzz. All rights reserved.
           </span>
-          <a
-            href={company.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="social-link"
-            aria-label="Insight Buzz on LinkedIn (opens in a new tab)"
-          >
-            <strong aria-hidden="true">in</strong>
-            <span>LinkedIn ↗</span>
-          </a>
+          <ul className="socials" aria-label="Insight Buzz on social media">
+            {socials.map(({ name, href }) => (
+              <li key={name}>
+                <a
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="social-link"
+                  aria-label={`Insight Buzz on ${name} (opens in a new tab)`}
+                  title={name}
+                >
+                  <SocialIcon name={name} />
+                </a>
+              </li>
+            ))}
+          </ul>
           <a href="#home">Back to top ↑</a>
         </div>
       </div>

@@ -11,25 +11,30 @@ import {
   useTransform,
   type MotionValue,
 } from "motion/react";
+import { usePinExit } from "@/components/pin-exit";
 import { ProductLink, useOrderedProducts } from "@/components/product-selection";
 import type { Product } from "@/lib/product-order";
 
 type Range = [number, number];
 
 /*
- * Scroll timeline of the pinned sequence, as fractions of the pinned distance.
+ * Scroll timeline of the pinned sequence, in vh of the pinned distance.
  * Scene 1 is already in place when pinning starts; each later scene wipes in
  * from the right, then holds long enough to be read. Every movement is linear
- * in scroll, so the scenes travel at the same pace as the page.
+ * in scroll, so the scenes travel at the same pace as the page. The last
+ * `exitLength` vh ease the stage back into normal scrolling.
  */
-const wipes: (Range | null)[] = [null, [0.18, 0.4], [0.58, 0.8]];
+const pinned = 440; // .showcase-track height minus one screen
+const exitLength = 60;
+const at = (vh: number) => vh / pinned;
+const wipes: (Range | null)[] = [null, [at(72), at(160)], [at(232), at(320)]];
 /** Where each scene sits fully settled; the scene buttons scroll here. */
-const holds = [0.08, 0.49, 0.9];
+const holds = [at(32), at(196), at(350)];
 /** The part of the timeline each scene's progress bar fills over. */
 const spans: Range[] = [
-  [0, 0.29],
-  [0.29, 0.69],
-  [0.69, 1],
+  [0, at(116)],
+  [at(116), at(276)],
+  [at(276), at(pinned - exitLength)],
 ];
 /** Evens out wheel notches and trackpad flicks without a noticeable lag. */
 const smoothing = { stiffness: 120, damping: 30, mass: 0.5, restDelta: 0.0001 };
@@ -124,6 +129,8 @@ export function Showcase() {
   });
   const enter = useSpring(rawEnter, smoothing);
   const progress = useSpring(raw, smoothing);
+  // Unsmoothed, so it hands over to the page's own scrolling without a seam.
+  const exitY = usePinExit(track, exitLength);
 
   const rotateX = useTransform(enter, [0, 1], [14, 0]);
   const frameScale = useTransform(enter, [0, 1], [0.86, 1]);
@@ -156,7 +163,7 @@ export function Showcase() {
         {/* Desktop: a pinned stage that scroll drives through all three scenes. */}
         <div className="showcase-track" ref={track}>
           <div className="showcase-sticky">
-            <div className="showcase-column">
+            <motion.div className="showcase-column" style={{ y: exitY }}>
               <motion.div
                 className="showcase-frame"
                 style={{ rotateX, scale: frameScale, opacity: frameOpacity }}
@@ -187,7 +194,7 @@ export function Showcase() {
                   Explore {current.product} <span aria-hidden="true">→</span>
                 </ProductLink>
               </div>
-            </div>
+            </motion.div>
           </div>
         </div>
 
