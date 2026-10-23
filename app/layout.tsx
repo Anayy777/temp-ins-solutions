@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Manrope } from "next/font/google";
+import { themeScript } from "@/components/theme-toggle";
 import { company, socials } from "@/lib/site";
 import "./globals.css";
 
@@ -33,7 +34,12 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", images: ["/media/social.png"] },
 };
 
-export const viewport: Viewport = { themeColor: "#6528a4" };
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#6528a4" },
+    { media: "(prefers-color-scheme: dark)", color: "#120a1d" },
+  ],
+};
 
 const organization = {
   "@context": "https://schema.org",
@@ -53,6 +59,9 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={font.variable} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body>
         <script
           type="application/ld+json"

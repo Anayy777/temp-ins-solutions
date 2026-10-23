@@ -1,6 +1,7 @@
 "use client";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { navigation } from "@/lib/site";
 
 export function Header() {
@@ -46,13 +47,22 @@ export function Header() {
       <div className="container header-inner">
         <a className="brand" href="#home" aria-label="Insight Buzz home">
           <Image
+            className="logo-light"
             src="/media/logo.png"
             alt="Insight Buzz"
             width={1086}
             height={309}
             preload
           />
+          <Image
+            className="logo-dark"
+            src="/media/logo-dark.png"
+            alt="Insight Buzz"
+            width={1086}
+            height={309}
+          />
         </a>
+        <ThemeToggle />
         <button
           ref={toggle}
           className="menu-toggle"

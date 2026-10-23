@@ -9,7 +9,15 @@ export function Footer() {
       <div className="container">
         <a className="footer-brand" href="#home">
           <Image
+            className="logo-light"
             src="/media/logo.png"
+            width={1086}
+            height={309}
+            alt="Insight Buzz, back to top"
+          />
+          <Image
+            className="logo-dark"
+            src="/media/logo-dark.png"
             width={1086}
             height={309}
             alt="Insight Buzz, back to top"
