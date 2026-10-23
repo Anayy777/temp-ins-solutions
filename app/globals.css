@@ -915,10 +915,10 @@ dd {
 }
 .briefs-heading {
   text-align: center;
-  padding: 44px 0 30px;
+  padding: clamp(32px, 4.6vh, 64px) 0 clamp(26px, 3.8vh, 52px);
 }
 .briefs-heading .eyebrow {
-  margin-bottom: 12px;
+  margin-bottom: 14px;
 }
 .briefs-heading h2 {
   font-size: clamp(30px, 3vw, 44px);
@@ -929,11 +929,15 @@ dd {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   border-top: 1px solid var(--line);
+  /* Wider than other sections on big screens, so three columns get room to breathe. */
+  width: min(1440px, calc(100% - 112px));
 }
+/* Spacing grows with the screen height, so tall screens use the room the
+   pinned columns have instead of leaving it empty below them. */
 .briefs-grid .brief {
   position: relative;
   border-left: 1px solid var(--line);
-  padding: 30px clamp(20px, 2.4vw, 36px) 0;
+  padding: clamp(28px, 4.4vh, 56px) clamp(24px, 3vw, 52px) 0;
 }
 .briefs-grid .brief:last-child {
   border-right: 1px solid var(--line);
@@ -957,7 +961,7 @@ dd {
   display: flex;
   align-items: center;
   gap: 12px;
-  margin-bottom: 18px;
+  margin-bottom: clamp(16px, 3vh, 36px);
 }
 .brief-thumb {
   position: relative;
@@ -974,7 +978,7 @@ dd {
 }
 .brief-label {
   display: block;
-  margin-bottom: 10px;
+  margin-bottom: 12px;
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.12em;
@@ -985,20 +989,32 @@ dd {
   color: var(--purple);
 }
 .brief h3 {
-  font-size: clamp(20px, 1.7vw, 24px);
+  font-size: clamp(20px, 1.7vw, 26px);
   line-height: 1.25;
-  margin-bottom: 12px;
+  margin-bottom: clamp(12px, 1.8vh, 20px);
 }
 .brief p {
   font-size: 15px;
-  margin-bottom: 14px;
+  line-height: 1.7;
+  max-width: 34em;
+  margin-bottom: clamp(16px, 3.2vh, 36px);
 }
 .brief .offerings {
-  margin-bottom: 8px;
+  column-gap: clamp(20px, 2vw, 32px);
+  margin-bottom: clamp(10px, 2.4vh, 32px);
 }
 .brief .offerings li {
-  padding: 8px 0;
+  padding: clamp(8px, 1.3vh, 13px) 0;
   font-size: 13px;
+}
+/* Room to grow the small type once the screen is tall enough. */
+@media (min-height: 820px) {
+  .brief p {
+    font-size: 16px;
+  }
+  .brief .offerings li {
+    font-size: 14px;
+  }
 }
 .briefs-stack {
   display: none;
@@ -1027,13 +1043,13 @@ dd {
   }
   .briefs-stack ol {
     display: grid;
-    gap: 16px;
+    gap: 20px;
   }
   .brief-card {
     border: 1px solid var(--line);
     border-radius: 16px;
     background: var(--surface);
-    padding: 26px 24px 22px;
+    padding: 32px 28px 28px;
   }
 }
 @media (min-width: 900px) {
