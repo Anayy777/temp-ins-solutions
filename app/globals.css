@@ -1194,6 +1194,21 @@ html:has(.intro:not(.is-closing)) {
   text-transform: uppercase;
   font-weight: 600;
 }
+.intro-sound {
+  min-height: 44px;
+  padding: 10px 20px;
+  border: 1px solid var(--deep);
+  border-radius: 999px;
+  background: #ffffffcc;
+  color: var(--deep);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.intro-sound:hover {
+  background: #fff;
+}
 .intro-skip {
   position: absolute;
   right: 4%;

@@ -16,6 +16,7 @@ export function Intro() {
   const [phase, setPhase] = useState<"playing" | "closing" | "done">("playing");
   const [progress, setProgress] = useState(0);
   const [stalled, setStalled] = useState(false);
+  const [muted, setMuted] = useState(false);
 
   function setPageInert(inert: boolean) {
     document
@@ -50,8 +51,16 @@ export function Intro() {
     setPageInert(true);
     const media = video.current;
     if (media) {
-      media.muted = true;
-      media.play().catch(() => setStalled(true));
+      // Try with sound first. Browsers block unmuted autoplay until the visitor
+      // has interacted with the site, so fall back to muted; the toggle restores it.
+      media.muted = false;
+      media.play().catch((error: DOMException) => {
+        // Other errors (an interrupted load) are left to the stall guard below.
+        if (error.name !== "NotAllowedError") return;
+        media.muted = true;
+        setMuted(true);
+        media.play().catch(() => setStalled(true));
+      });
     }
     // If the video cannot start (slow network, blocked autoplay), don't trap the visitor.
     const guardTimer = setTimeout(() => {
@@ -83,8 +92,6 @@ export function Intro() {
         <video
           ref={video}
           className="intro-video"
-          autoPlay
-          muted
           playsInline
           preload="auto"
           poster="/media/intro-v3-poster.webp"
@@ -100,6 +107,20 @@ export function Intro() {
         </video>
         <div className="intro-top">
           <span>Insight Buzz · Welcome</span>
+          <button
+            type="button"
+            className="intro-sound"
+            aria-pressed={!muted}
+            onClick={() => {
+              const media = video.current;
+              if (!media) return;
+              media.muted = !muted;
+              setMuted(!muted);
+              if (media.paused) media.play().catch(() => {});
+            }}
+          >
+            {muted ? "Sound on" : "Sound off"}
+          </button>
         </div>
         <button className="button secondary intro-skip" autoFocus onClick={finish}>
           Skip intro <span aria-hidden="true">→</span>
