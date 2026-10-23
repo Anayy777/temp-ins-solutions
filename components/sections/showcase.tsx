@@ -83,7 +83,14 @@ function Scene({
       <motion.div className="showcase-art" style={{ y, scale: zoom }}>
         {/* Fills the screen around the artwork when it has to be shown whole. */}
         <Image className="showcase-backdrop" src={solution.image} alt="" fill sizes="20vw" />
-        <Image className="showcase-image" src={solution.image} alt="" fill sizes="100vw" />
+        <Image
+          className="showcase-image"
+          src={solution.image}
+          alt=""
+          fill
+          sizes="100vw"
+          quality={90}
+        />
       </motion.div>
       {next && <motion.div className="showcase-shade" style={{ opacity: shade }} />}
       {wipe && (
