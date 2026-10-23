@@ -38,51 +38,53 @@ function Scene({
   solution,
   index,
   progress,
+  enter,
 }: {
   solution: Product;
   index: number;
   progress: MotionValue<number>;
+  enter: MotionValue<number>;
 }) {
   const wipe = wipes[index];
   const next = wipes[index + 1];
 
-  // Incoming: the mask edge travels right to left across the previous scene.
+  // Incoming: the scene rises over the previous one like the next card in a deck.
   const reveal = useTransform(progress, wipe ?? [0, 1], wipe ? [100, 0] : [0, 0]);
-  const clipPath = useMotionTemplate`inset(0 0 0 ${reveal}%)`;
-  const edgeX = useMotionTemplate`${reveal}%`;
+  const clipPath = useMotionTemplate`inset(${reveal}% 0 0 0)`;
+  const edgeY = useMotionTemplate`${reveal}%`;
   const edgeOpacity = useTransform(
     progress,
     wipe ? [wipe[0], wipe[0] + 0.02, wipe[1] - 0.02, wipe[1]] : [0, 1],
     wipe ? [0, 1, 1, 0] : [0, 0],
   );
+  // Its artwork trails the mask a little, so it settles rather than slides.
+  const rise = useTransform(progress, wipe ?? [0, 1], wipe ? [16, 0] : [0, 0]);
 
-  // The outgoing scene drifts left while the incoming one settles from the
-  // right. Both stay inside the mask, so no frame edge is ever exposed.
-  const input = [...(wipe ?? []), ...(next ?? [])];
-  const output = [...(wipe ? [6, 0] : []), ...(next ? [0, -4] : [])];
-  const shift = useTransform(progress, input, output);
-  const x = useMotionTemplate`${shift}%`;
+  // Outgoing: the scene sinks back, shrinking into a rounded card and dimming.
+  const sink = useTransform(progress, next ?? [0, 1], next ? [1, 0.9] : [1, 1]);
+  const radius = useTransform(progress, next ?? [0, 1], next ? [0, 28] : [0, 0]);
+  const shade = useTransform(progress, next ?? [0, 1], next ? [0, 0.55] : [0, 0]);
 
-  const settle: Range = wipe ? [wipe[0], wipe[1]] : [0, 0.08];
-  const scale = useTransform(progress, settle, [1.04, 1]);
-  const shade = useTransform(progress, next ?? [0, 1], next ? [0, 0.35] : [0, 0]);
+  // The first scene also eases out of a slight zoom as the stage opens up.
+  const zoom = useTransform(enter, [0, 1], index === 0 ? [1.12, 1] : [1, 1]);
+  const y = useMotionTemplate`${rise}%`;
 
   const { showcase } = solution;
   return (
-    <motion.div className="showcase-scene" style={wipe ? { clipPath } : undefined}>
-      <motion.div className="showcase-art" style={{ x, scale }}>
-        <Image
-          src={solution.image}
-          alt=""
-          fill
-          sizes="(max-width: 1600px) 94vw, 1500px"
-        />
+    <motion.div
+      className="showcase-scene"
+      style={{ clipPath: wipe ? clipPath : undefined, scale: sink, borderRadius: radius }}
+    >
+      <motion.div className="showcase-art" style={{ y, scale: zoom }}>
+        {/* Fills the screen around the artwork when it has to be shown whole. */}
+        <Image className="showcase-backdrop" src={solution.image} alt="" fill sizes="20vw" />
+        <Image className="showcase-image" src={solution.image} alt="" fill sizes="100vw" />
       </motion.div>
       {next && <motion.div className="showcase-shade" style={{ opacity: shade }} />}
       {wipe && (
         <motion.div
           className="showcase-edge"
-          style={{ x: edgeX, opacity: edgeOpacity }}
+          style={{ y: edgeY, opacity: edgeOpacity }}
           aria-hidden="true"
         />
       )}
@@ -125,9 +127,11 @@ export function Showcase() {
   const enter = useSpring(rawEnter, smoothing);
   const progress = useSpring(raw, smoothing);
 
-  const rotateX = useTransform(enter, [0, 1], [14, 0]);
-  const frameScale = useTransform(enter, [0, 1], [0.86, 1]);
-  const frameOpacity = useTransform(enter, [0, 0.6], [0.35, 1]);
+  // The stage opens from an inset card to the full screen as it pins.
+  const insetY = useTransform(enter, [0, 1], [7, 0]);
+  const insetX = useTransform(enter, [0, 1], [9, 0]);
+  const round = useTransform(enter, [0, 1], [28, 0]);
+  const frameClip = useMotionTemplate`inset(${insetY}% ${insetX}% round ${round}px)`;
 
   // Only re-render when the scene actually changes, never per scroll frame.
   useMotionValueEvent(progress, "change", (v) => {
@@ -153,20 +157,21 @@ export function Showcase() {
           </h2>
         </div>
 
-        {/* Desktop: a pinned stage that scroll drives through all three scenes. */}
+        {/* Desktop: a full-screen pinned stage that scroll drives through all three scenes. */}
         <div className="showcase-track" ref={track}>
           <div className="showcase-sticky">
-            <div className="showcase-column">
-              <motion.div
-                className="showcase-frame"
-                style={{ rotateX, scale: frameScale, opacity: frameOpacity }}
-              >
-                {scenes.map((s, i) => (
-                  // Keyed by slot too: a reorder remounts the scene so its
-                  // scroll ranges are rebuilt rather than reused.
-                  <Scene key={`${i}-${s.id}`} solution={s} index={i} progress={progress} />
-                ))}
-              </motion.div>
+            <motion.div className="showcase-frame" style={{ clipPath: frameClip }}>
+              {scenes.map((s, i) => (
+                // Keyed by slot too: a reorder remounts the scene so its
+                // scroll ranges are rebuilt rather than reused.
+                <Scene
+                  key={`${i}-${s.id}`}
+                  solution={s}
+                  index={i}
+                  progress={progress}
+                  enter={enter}
+                />
+              ))}
               <div className="showcase-bar">
                 <ol className="showcase-steps">
                   {scenes.map((s, i) => (
@@ -187,7 +192,7 @@ export function Showcase() {
                   Explore {current.product} <span aria-hidden="true">→</span>
                 </ProductLink>
               </div>
-            </div>
+            </motion.div>
           </div>
         </div>
 
