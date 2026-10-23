@@ -878,14 +878,6 @@ dd {
   line-height: 1.25;
   margin-bottom: 12px;
 }
-.brief-product {
-  display: block;
-  margin-bottom: 6px;
-  font-size: 14px;
-  font-weight: 700;
-  letter-spacing: 0;
-  color: var(--purple);
-}
 .brief p {
   font-size: 15px;
   margin-bottom: 14px;

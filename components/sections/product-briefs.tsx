@@ -79,10 +79,7 @@ function BriefContent({ product, index }: { product: Product; index: number }) {
       <span className="brief-label">
         <span className="brief-num">0{index + 1}</span> {product.category}
       </span>
-      <h3>
-        <span className="brief-product">{product.product}</span>
-        {product.headline}
-      </h3>
+      <h3>{product.headline}</h3>
       <p>{product.description}</p>
       <ul className="offerings" aria-label={`${product.product} offerings`}>
         {product.offerings.map((o) => (
