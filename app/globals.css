@@ -888,13 +888,19 @@ dd {
 
 /* Product briefs */
 .briefs {
+  /* Keeps the track's negative margin inside, so the section's background
+     ends with its content instead of reaching under the next section. */
+  display: flow-root;
   background: var(--wash);
 }
 /* The pinned distance is everything past the first screen (200vh here); the
-   last 60vh of it ease back into normal scrolling (see usePinExit). */
+   last 60vh of it ease back into normal scrolling (see usePinExit). That ease
+   lifts the content 30vh, so the track gives the same back at its foot and the
+   next section follows straight on instead of after an empty band. */
 .briefs-track {
   position: relative;
   height: 300vh;
+  margin-bottom: -30vh;
 }
 .briefs-sticky {
   position: sticky;
@@ -1015,6 +1021,7 @@ dd {
 @media (max-width: 899px), (max-height: 699px), (prefers-reduced-motion: reduce) {
   .briefs-track {
     height: auto;
+    margin-bottom: 0;
   }
   .briefs-sticky {
     position: static;
@@ -1058,6 +1065,7 @@ dd {
 
 /* Solutions showcase */
 .showcase {
+  display: flow-root; /* contains the track's negative margin, as .briefs */
   padding-top: 88px;
 }
 .showcase-heading {
@@ -1066,12 +1074,15 @@ dd {
 .showcase-heading h2 {
   max-width: 720px;
 }
-/* The pinned distance is everything past the first screen (440vh here,
-   matching `pinned` in showcase.tsx): about 90vh of scrolling per wipe, and
-   the last 60vh ease back into normal scrolling. */
+/* The pinned distance is everything past the first screen (500vh here,
+   matching `pinned` in showcase.tsx): about 90vh for the sweep, 150vh for the
+   card entrance, and the last 60vh ease back into normal scrolling. That ease
+   lifts the stage 30vh, which the negative margin gives back so the next
+   section follows straight on. */
 .showcase-track {
   position: relative;
-  height: 540vh;
+  height: 600vh;
+  margin-bottom: -30vh;
 }
 /* The stage fills the whole screen below the header. */
 .showcase-sticky {
@@ -1091,6 +1102,7 @@ dd {
 .showcase-scene,
 .showcase-art,
 .showcase-shade,
+.showcase-wash,
 .showcase-edge {
   position: absolute;
   inset: 0;
@@ -1126,7 +1138,12 @@ dd {
   background: #12051f;
   pointer-events: none;
 }
-/* A soft light line rides the top of each scene as it rises in. */
+/* The pale haze a card-style scene sheds as it rises into place. */
+.showcase-wash {
+  background: #f4effa;
+  pointer-events: none;
+}
+/* A soft light line rides the leading edge of a scene sweeping in. */
 .showcase-edge {
   pointer-events: none;
 }
@@ -1134,11 +1151,11 @@ dd {
   content: "";
   position: absolute;
   left: 0;
-  right: 0;
   top: 0;
-  height: 3px;
-  background: linear-gradient(90deg, #ffffff00, #fff 20%, #e6d4fb 80%, #ffffff00);
+  bottom: 0;
+  width: 3px;
   box-shadow: 0 0 28px 8px #c39cf2aa;
+  background: linear-gradient(180deg, #ffffff00, #fff 20%, #e6d4fb 80%, #ffffff00);
 }
 /* Floating glass controls over the bottom of the stage. */
 .showcase-bar {

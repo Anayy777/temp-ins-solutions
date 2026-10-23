@@ -19,22 +19,26 @@ type Range = [number, number];
 
 /*
  * Scroll timeline of the pinned sequence, in vh of the pinned distance.
- * Scene 1 is already in place when pinning starts; each later scene wipes in
- * from the right, then holds long enough to be read. Every movement is linear
+ * Scene 1 is already in place when pinning starts; scene 2 sweeps in from the
+ * right and scene 3 rises from below as a card tilted back, standing up and
+ * growing to full screen. Each then holds long enough to be read. Every movement is linear
  * in scroll, so the scenes travel at the same pace as the page. The last
  * `exitLength` vh ease the stage back into normal scrolling.
  */
-const pinned = 440; // .showcase-track height minus one screen
+const pinned = 500; // .showcase-track height minus one screen
 const exitLength = 60;
 const at = (vh: number) => vh / pinned;
-const wipes: (Range | null)[] = [null, [at(72), at(160)], [at(232), at(320)]];
+// The card entrance gets a longer run than the sweep, so it unfolds unhurried.
+const wipes: (Range | null)[] = [null, [at(72), at(160)], [at(232), at(347)]];
+/** How each scene enters; varying it keeps the sequence from repeating. */
+const from: ("right" | "card" | null)[] = [null, "right", "card"];
 /** Where each scene sits fully settled; the scene buttons scroll here. */
-const holds = [at(32), at(196), at(350)];
+const holds = [at(32), at(196), at(412)];
 /** The part of the timeline each scene's progress bar fills over. */
 const spans: Range[] = [
   [0, at(116)],
-  [at(116), at(276)],
-  [at(276), at(pinned - exitLength)],
+  [at(116), at(307)],
+  [at(307), at(pinned - exitLength)],
 ];
 /** Evens out wheel notches and trackpad flicks without a noticeable lag. */
 const smoothing = { stiffness: 120, damping: 30, mass: 0.5, restDelta: 0.0001 };
@@ -52,18 +56,30 @@ function Scene({
 }) {
   const wipe = wipes[index];
   const next = wipes[index + 1];
+  const side = from[index];
+  const card = side === "card";
+  // A point part-way through the entrance, so parts of it can settle early.
+  const within = (f: number) => (wipe ? wipe[0] + (wipe[1] - wipe[0]) * f : f);
 
-  // Incoming: the scene rises over the previous one like the next card in a deck.
+  // Sweep: the scene is revealed over the previous one from the right.
   const reveal = useTransform(progress, wipe ?? [0, 1], wipe ? [100, 0] : [0, 0]);
-  const clipPath = useMotionTemplate`inset(${reveal}% 0 0 0)`;
-  const edgeY = useMotionTemplate`${reveal}%`;
+  const clipPath = useMotionTemplate`inset(0 0 0 ${reveal}%)`;
+  const edgeAt = useMotionTemplate`${reveal}%`;
+
+  // Card: the scene rises from below the screen tilted back and washed out,
+  // stands upright and regains its colour on the way, then grows to fill it.
+  const cardY = useTransform(progress, [within(0), within(1)], ["100%", "0%"]);
+  const tilt = useTransform(progress, [within(0), within(0.75)], [38, 0]);
+  const grow = useTransform(progress, [within(0.2), within(1)], [0.76, 1]);
+  const cardRadius = useTransform(progress, [within(0.7), within(1)], [28, 0]);
+  const wash = useTransform(progress, [within(0), within(0.65)], [0.6, 0]);
   const edgeOpacity = useTransform(
     progress,
     wipe ? [wipe[0], wipe[0] + 0.02, wipe[1] - 0.02, wipe[1]] : [0, 1],
     wipe ? [0, 1, 1, 0] : [0, 0],
   );
-  // Its artwork trails the mask a little, so it settles rather than slides.
-  const rise = useTransform(progress, wipe ?? [0, 1], wipe ? [16, 0] : [0, 0]);
+  // The swept-in artwork trails the mask a little, so it settles rather than slides.
+  const rise = useTransform(progress, wipe ?? [0, 1], wipe && !card ? [16, 0] : [0, 0]);
 
   // Outgoing: the scene sinks back, shrinking into a rounded card and dimming.
   const sink = useTransform(progress, next ?? [0, 1], next ? [1, 0.9] : [1, 1]);
@@ -72,15 +88,26 @@ function Scene({
 
   // The first scene also eases out of a slight zoom as the stage opens up.
   const zoom = useTransform(enter, [0, 1], index === 0 ? [1.12, 1] : [1, 1]);
-  const y = useMotionTemplate`${rise}%`;
+  const trail = useMotionTemplate`${rise}%`;
 
   const { showcase } = solution;
   return (
     <motion.div
       className="showcase-scene"
-      style={{ clipPath: wipe ? clipPath : undefined, scale: sink, borderRadius: radius }}
+      style={
+        card
+          ? {
+              y: cardY,
+              rotateX: tilt,
+              scale: grow,
+              borderRadius: cardRadius,
+              transformPerspective: 1400,
+              transformOrigin: "50% 100%",
+            }
+          : { clipPath: wipe ? clipPath : undefined, scale: sink, borderRadius: radius }
+      }
     >
-      <motion.div className="showcase-art" style={{ y, scale: zoom }}>
+      <motion.div className="showcase-art" style={{ x: trail, scale: zoom }}>
         {/* Fills the screen around the artwork when it has to be shown whole. */}
         <Image className="showcase-backdrop" src={solution.image} alt="" fill sizes="20vw" />
         <Image
@@ -93,10 +120,11 @@ function Scene({
         />
       </motion.div>
       {next && <motion.div className="showcase-shade" style={{ opacity: shade }} />}
-      {wipe && (
+      {card && <motion.div className="showcase-wash" style={{ opacity: wash }} />}
+      {wipe && !card && (
         <motion.div
           className="showcase-edge"
-          style={{ y: edgeY, opacity: edgeOpacity }}
+          style={{ x: edgeAt, opacity: edgeOpacity }}
           aria-hidden="true"
         />
       )}
