@@ -19,9 +19,9 @@ type Range = [number, number];
 
 /*
  * Scroll timeline of the pinned sequence, in vh of the pinned distance.
- * Scene 1 is already in place when pinning starts; scene 2 sweeps in from the
- * right and scene 3 rises from below as a card tilted back, standing up and
- * growing to full screen. Each then holds long enough to be read. Every movement is linear
+ * Scene 1 is already in place when pinning starts; scenes 2 and 3 rise from below
+ * as cards tilted back, standing up and growing to full screen. Each then holds
+ * long enough to be read. Every movement is linear
  * in scroll, so the scenes travel at the same pace as the page. The last
  * `exitLength` vh ease the stage back into normal scrolling.
  */
@@ -31,7 +31,7 @@ const at = (vh: number) => vh / pinned;
 // The card entrance gets a longer run than the sweep, so it unfolds unhurried.
 const wipes: (Range | null)[] = [null, [at(72), at(160)], [at(232), at(347)]];
 /** How each scene enters; varying it keeps the sequence from repeating. */
-const from: ("right" | "card" | null)[] = [null, "right", "card"];
+const from: ("right" | "card" | null)[] = [null, "card", "card"];
 /** Where each scene sits fully settled; the scene buttons scroll here. */
 const holds = [at(32), at(196), at(412)];
 /** The part of the timeline each scene's progress bar fills over. */

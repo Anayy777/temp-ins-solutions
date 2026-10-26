@@ -100,7 +100,7 @@ export const solutions = [
     short: "Reach the right audience.",
     description:
       "Bring media planning and campaign data together to track performance, refine targeting and guide your next move.",
-    image: "/media/solution-3.webp",
+    image: "/media/solution-3.png",
     alt: "Adtech illustration bringing digital advertising, connected TV and transit media together",
     showcase: {
       title: "Adtech",
