@@ -1,5 +1,4 @@
 "use client";
-import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import {
   MotionConfig,
@@ -69,16 +68,13 @@ function BriefContent({ product, index }: { product: Product; index: number }) {
   return (
     <>
       <div className="brief-top">
-        <div className="brief-thumb" aria-hidden="true">
-          <Image src={product.image} alt="" fill sizes="64px" />
-        </div>
+        <span className="brief-label">
+          <span className="brief-num">0{index + 1}</span> {product.category}
+        </span>
         <span className="status" data-live={product.href ? "" : undefined}>
           {product.status}
         </span>
       </div>
-      <span className="brief-label">
-        <span className="brief-num">0{index + 1}</span> {product.category}
-      </span>
       <h3>{product.headline}</h3>
       <p>{product.description}</p>
       <ul className="offerings" aria-label={`${product.product} offerings`}>
