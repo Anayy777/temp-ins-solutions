@@ -2,6 +2,9 @@
 import { selectProduct, useProductSelection } from "@/components/product-selection";
 import { solutions } from "@/lib/site";
 
+const hubOrder = ["adtech", "enterprise-ai", "communication"] as const;
+const hubSolutions = hubOrder.map((id) => solutions.find((solution) => solution.id === id)!);
+
 export function HeroHub() {
   const { selected } = useProductSelection();
   return (
@@ -9,7 +12,7 @@ export function HeroHub() {
       <span className="hub-core" aria-hidden="true">
         Insight Buzz
       </span>
-      {solutions.map((s, i) => (
+      {hubSolutions.map((s, i) => (
         <button
           key={s.id}
           type="button"
