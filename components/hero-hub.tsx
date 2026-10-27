@@ -35,7 +35,10 @@ export function HeroHub() {
           ))}
         </svg>
       </div>
-      <span className="hub-core" aria-hidden="true">Insight Buzz</span>
+      <span className="hub-core" aria-hidden="true">
+        <strong>Insight Buzz</strong>
+        <small>One connected platform</small>
+      </span>
       {hubSolutions.map((s, i) => (
         <button key={s.id} type="button" className={`hub-node hub-node-${i + 1}`}
           aria-pressed={selected === s.id} onClick={() => selectProduct(s.id)}>
