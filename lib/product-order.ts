@@ -5,7 +5,7 @@ export type ProductId = Product["id"];
 
 /** The chosen product leads; the other two follow in a fixed order. */
 const orders: Record<ProductId | "default", readonly ProductId[]> = {
-  default: ["adtech", "enterprise-ai", "communication"],
+  default: ["adtech", "communication", "enterprise-ai"],
   "enterprise-ai": ["enterprise-ai", "communication", "adtech"],
   communication: ["communication", "enterprise-ai", "adtech"],
   adtech: ["adtech", "enterprise-ai", "communication"],

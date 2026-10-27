@@ -43,6 +43,12 @@ export function Intro() {
   }
 
   useEffect(() => {
+    if (phase === "done") {
+      window.dispatchEvent(new Event("insight-intro-finished"));
+    }
+  }, [phase]);
+
+  useEffect(() => {
     if (document.documentElement.dataset.intro === "skip") {
       // Unmount so the hidden video never loads.
       queueMicrotask(() => setPhase("done"));

@@ -43,7 +43,7 @@ export const solutions = [
     short: "Bring clarity to complexity.",
     description:
       "Connect your business data with AI to uncover insights, generate clear reports and make informed decisions.",
-    image: "/media/solution-1.webp",
+    image: "/media/new-enterprise.png",
     alt: "EnterpriseAI: enterprise data, conversational insights and AI illustration",
     showcase: {
       title: "Enterprise AI",
@@ -72,7 +72,7 @@ export const solutions = [
     short: "Make every conversation count.",
     description:
       "Plan, launch and manage multichannel campaigns through one connected platform, from setup to reporting.",
-    image: "/media/solution-2.webp",
+    image: "/media/new-communication.png",
     alt: "BuzzConnect communication technology with messaging, voice and RCS illustration",
     showcase: {
       title: "Communication Tech",
@@ -100,7 +100,7 @@ export const solutions = [
     short: "Reach the right audience.",
     description:
       "Bring media planning and campaign data together to track performance, refine targeting and guide your next move.",
-    image: "/media/solution-3.png",
+    image: "/media/new-ad-tech.png",
     alt: "Adtech illustration bringing digital advertising, connected TV and transit media together",
     showcase: {
       title: "Adtech",
@@ -140,16 +140,16 @@ export const differentiators = [
  *  `dark` marks logos with a dark-mode variant in /partners/dark: no white
  *  backdrop, with dark ink lightened to read on the dark background. */
 export const partners = [
-  { name: "RailTel", file: "railtel-2", scale: 1.25, dark: true },
+  { name: "RailTel", file: "railtel-4", scale: 1.25, dark: true },
   { name: "Jio" , file: "jio-2", scale: 1.15 },
   { name: "Meta", file: "meta-2", scale: 1.5, dark: true },
   { name: "Amazon Prime", file: "amazon-prime-2", scale: 0.93 },
   { name: "JioHotstar", file: "jio-hotstar-3", scale: 1.15 },
-  { name: "MX Player", file: "mx-player-2"  , scale: 1.0, dark: true },
-  { name: "IRCTC", file: "irctc-2", scale: 1.3, dark: true },
-  { name: "Paytm", file: "paytm-2", scale: 0.63 , dark: true },
-  { name: "NFDC", file: "nfdc", scale: 0.8, dark: true },
-  { name: "BIS", file: "bis-2", scale: 1.05, dark: true },
+  { name: "MX Player", file: "mx-player-6"  , scale: 1.5, dark: true },
+  { name: "IRCTC", file: "irctc-3", scale: 1.3, dark: true },
+  { name: "Paytm", file: "paytm-3", scale: 2.0 , dark: true },
+  { name: "NFDC", file: "nfdc-4", scale: 0.8, dark: true },
+  { name: "BIS", file: "bis-3", scale: 1.05, dark: true },
 ] as const;
 
 export const statistics = [

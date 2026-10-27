@@ -1,14 +1,22 @@
 "use client";
 import { selectProduct, useProductSelection } from "@/components/product-selection";
 import { solutions } from "@/lib/site";
+import { useEffect, useState } from "react";
 
-const hubOrder = ["adtech", "enterprise-ai", "communication"] as const;
+const hubOrder = ["adtech", "communication", "enterprise-ai"] as const;
 const hubSolutions = hubOrder.map((id) => solutions.find((solution) => solution.id === id)!);
 
 export function HeroHub() {
   const { selected } = useProductSelection();
+  const [revealed, setRevealed] = useState(false);
+  useEffect(() => {
+    const reveal = () => setRevealed(true);
+    if (document.documentElement.dataset.intro === "skip") reveal();
+    window.addEventListener("insight-intro-finished", reveal, { once: true });
+    return () => window.removeEventListener("insight-intro-finished", reveal);
+  }, []);
   return (
-    <nav className="hub" aria-label="Choose a product to explore first">
+    <nav className={`hub${revealed ? " is-revealed" : ""}`} aria-label="Choose a product to explore first">
       <span className="hub-core" aria-hidden="true">
         Insight Buzz
       </span>

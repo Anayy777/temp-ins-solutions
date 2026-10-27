@@ -10,6 +10,7 @@ import { Partners } from "@/components/sections/partners";
 import { CaseStudies } from "@/components/sections/case-studies";
 import { Contact } from "@/components/sections/contact";
 import { Impact } from "@/components/sections/impact";
+import { ServiceMotion } from "@/components/sections/service-motion";
 
 export default function Home() {
   return (
@@ -21,6 +22,7 @@ export default function Home() {
       <Header />
       <main id="main-content" tabIndex={-1}>
         <Hero />
+        <ServiceMotion />
         <Showcase />
         <ProductBriefs />
         <About />

@@ -349,6 +349,36 @@ dd {
   display: flex;
   justify-content: center;
 }
+.service-motion {
+  overflow: hidden;
+  padding: 22px 0;
+  background: var(--surface-alt);
+}
+.service-motion-row { overflow: hidden; }
+.service-motion-track {
+  display: flex;
+  width: max-content;
+  gap: 16px;
+  animation: service-marquee 24s linear infinite;
+}
+.service-motion:hover .service-motion-track { animation-play-state: paused; }
+.service-motion-chip {
+  display: inline-flex;
+  min-height: 46px;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 18px;
+  border: 1px solid var(--border-soft);
+  border-radius: 999px;
+  background: var(--surface);
+  box-shadow: 0 5px 14px var(--shadow);
+  color: var(--ink);
+  white-space: nowrap;
+  font-size: 14px;
+  font-weight: 700;
+}
+.service-motion-chip > span { color: var(--purple); font-size: 18px; line-height: 1; }
+@keyframes service-marquee { to { transform: translateX(-50%); } }
 .hub {
   position: relative;
   width: 100%;
@@ -357,6 +387,14 @@ dd {
   gap: 14px;
   padding-left: 36px;
 }
+.hub-core,
+.hub-node { opacity: 0; }
+.hub.is-revealed .hub-core,
+.hub.is-revealed .hub-node { animation: hub-arrive 1200ms cubic-bezier(.22, 1, .36, 1) both; }
+.hub.is-revealed .hub-core { animation-delay: 180ms; }
+.hub.is-revealed .hub-node:nth-of-type(1) { animation-delay: 500ms; }
+.hub.is-revealed .hub-node:nth-of-type(2) { animation-delay: 900ms; }
+.hub.is-revealed .hub-node:nth-of-type(3) { animation-delay: 1300ms; }
 .hub::before {
   content: "";
   position: absolute;
@@ -364,7 +402,9 @@ dd {
   top: 28px;
   bottom: 28px;
   border-left: 2px dashed var(--dash);
+  opacity: 0;
 }
+.hub.is-revealed::before { animation: hub-line-in 1500ms ease-out 250ms both; }
 .hub-core {
   justify-self: start;
   margin-left: -36px;
@@ -375,7 +415,10 @@ dd {
   letter-spacing: 0.04em;
   padding: 12px 20px;
   border-radius: 999px;
+  box-shadow: 0 0 0 0 color-mix(in srgb, var(--brand) 28%, transparent);
+  animation: none;
 }
+.hub.is-revealed .hub-core { animation: hub-arrive 1200ms cubic-bezier(.22, 1, .36, 1) 180ms both, hub-glow 6s ease-in-out 1.8s infinite; }
 .hub-node {
   position: relative;
   display: grid;
@@ -405,6 +448,16 @@ dd {
 .hub-node:hover {
   border-color: var(--accent-line);
   transform: translateX(4px);
+}
+.hub-node:active { transform: translateX(2px) scale(.995); }
+@keyframes hub-arrive {
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes hub-line-in { from { transform: scaleY(.25); opacity: .35; } to { transform: scaleY(1); opacity: 1; } }
+@keyframes hub-glow {
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--brand) 16%, transparent); }
+  50% { box-shadow: 0 0 0 7px color-mix(in srgb, var(--brand) 0%, transparent); }
 }
 .hub-node small {
   color: var(--muted);
@@ -1723,6 +1776,12 @@ html:has(.intro:not(.is-closing)) {
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  .hub-core,
+  .hub-node,
+  .hub::before {
+    animation: none !important;
+    opacity: 1;
+  }
   html {
     scroll-behavior: auto;
   }
@@ -1740,6 +1799,7 @@ html:has(.intro:not(.is-closing)) {
   .partner-marquee {
     overflow-x: auto;
   }
+  .service-motion-track { animation: none; }
   .partner-track:not(:first-child) {
     display: none;
   }
