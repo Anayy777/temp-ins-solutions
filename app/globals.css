@@ -381,46 +381,49 @@ dd {
 @keyframes service-marquee { to { transform: translateX(-50%); } }
 .hub {
   position: relative;
-  width: 100%;
-  max-width: 460px;
-  display: grid;
-  gap: 14px;
-  padding-left: 36px;
+  width: 112%;
+  max-width: 560px;
+  aspect-ratio: 500 / 480;
+  margin-inline: auto;
 }
 .hub-core,
 .hub-node { opacity: 0; }
 .hub.is-revealed .hub-core,
-.hub.is-revealed .hub-node { animation: hub-arrive 1200ms cubic-bezier(.22, 1, .36, 1) both; }
-.hub.is-revealed .hub-core { animation-delay: 180ms; }
-.hub.is-revealed .hub-node:nth-of-type(1) { animation-delay: 500ms; }
-.hub.is-revealed .hub-node:nth-of-type(2) { animation-delay: 900ms; }
-.hub.is-revealed .hub-node:nth-of-type(3) { animation-delay: 1300ms; }
-.hub::before {
-  content: "";
+.hub.is-revealed .hub-node { animation: hub-arrive 1500ms cubic-bezier(.22, 1, .36, 1) both; }
+.hub.is-revealed .hub-core { animation-delay: 200ms; }
+.hub.is-revealed .hub-node-1 { animation-delay: 450ms; }
+.hub.is-revealed .hub-node-2 { animation-delay: 750ms; }
+.hub.is-revealed .hub-node-3 { animation-delay: 1050ms; }
+.hub-orbit {
   position: absolute;
-  left: 15px;
-  top: 28px;
-  bottom: 28px;
-  border-left: 2px dashed var(--dash);
-  opacity: 0;
+  inset: 0;
+  overflow: visible;
 }
-.hub.is-revealed::before { animation: hub-line-in 1500ms ease-out 250ms both; }
+.hub-orbit svg { width: 100%; height: 100%; overflow: visible; }
+.hub-orbit-path { fill: none; stroke: var(--brand); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 8px var(--brand)); opacity: .95; stroke-dasharray: 10 8; animation: hub-circuit 2.5s linear infinite; }
+.hub-traveler rect { fill: var(--surface); stroke: var(--purple); stroke-width: 1.5; filter: drop-shadow(0 0 5px var(--purple)); }
+.hub-traveler-meta rect { fill: var(--surface); stroke: var(--purple); stroke-width: 1.5; filter: drop-shadow(0 0 5px var(--purple)); }
+.hub-traveler image { filter: drop-shadow(0 0 2px var(--purple)); }
 .hub-core {
-  justify-self: start;
-  margin-left: -36px;
-  background: var(--brand);
+  position: absolute;
+  left: 50%; top: 49%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  background: radial-gradient(circle at 30% 20%, color-mix(in srgb, var(--brand) 72%, white), var(--brand) 58%, var(--brand-deep));
   color: var(--on-brand);
   font-weight: 700;
   font-size: 14px;
   letter-spacing: 0.04em;
-  padding: 12px 20px;
+  padding: 17px 24px;
   border-radius: 999px;
-  box-shadow: 0 0 0 0 color-mix(in srgb, var(--brand) 28%, transparent);
-  animation: none;
+  box-shadow: 0 0 24px color-mix(in srgb, var(--brand) 62%, transparent), 0 0 55px color-mix(in srgb, var(--purple) 34%, transparent), inset 0 1px 0 #ffffff66;
+  white-space: nowrap;
 }
-.hub.is-revealed .hub-core { animation: hub-arrive 1200ms cubic-bezier(.22, 1, .36, 1) 180ms both, hub-glow 6s ease-in-out 1.8s infinite; }
+.hub-core::after { content: ""; position: absolute; inset: -7px; border: 1px solid color-mix(in srgb, var(--purple) 65%, transparent); border-radius: inherit; pointer-events: none; }
+.hub.is-revealed .hub-core { animation: hub-core-arrive 1500ms cubic-bezier(.22, 1, .36, 1) 200ms both, hub-glow 5s ease-in-out 1.8s infinite; }
 .hub-node {
-  position: relative;
+  position: absolute;
+  z-index: 1;
   display: grid;
   grid-template-columns: auto 1fr;
   column-gap: 14px;
@@ -428,36 +431,36 @@ dd {
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 10px;
-  padding: 18px 20px;
-  width: 100%;
+  padding: 15px 18px;
+  width: 44%;
   text-align: left;
+  transition: transform .35s ease, border-color .35s ease, box-shadow .35s ease;
 }
+.hub-node-1 { left: 28%; top: 0; }
+.hub-node-2 { left: 0; bottom: 0; }
+.hub-node-3 { right: 0; bottom: 0; }
 .hub-node[aria-pressed="true"] {
   border-color: var(--purple);
   background: var(--selected);
   box-shadow: inset 3px 0 0 var(--purple);
 }
-.hub-node::before {
-  content: "";
-  position: absolute;
-  left: -21px;
-  top: 50%;
-  width: 21px;
-  border-top: 2px dashed var(--dash);
-}
 .hub-node:hover {
   border-color: var(--accent-line);
-  transform: translateX(4px);
+  transform: translateY(-5px);
 }
-.hub-node:active { transform: translateX(2px) scale(.995); }
+.hub-node:active { transform: translateY(-2px) scale(.995); }
 @keyframes hub-arrive {
   from { opacity: 0; transform: translateY(22px); }
   to { opacity: 1; transform: translateY(0); }
 }
-@keyframes hub-line-in { from { transform: scaleY(.25); opacity: .35; } to { transform: scaleY(1); opacity: 1; } }
+@keyframes hub-core-arrive {
+  from { opacity: 0; transform: translate(-50%, -38%) scale(.8); }
+  to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+@keyframes hub-circuit { to { stroke-dashoffset: -36; } }
 @keyframes hub-glow {
-  0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--brand) 16%, transparent); }
-  50% { box-shadow: 0 0 0 7px color-mix(in srgb, var(--brand) 0%, transparent); }
+  0%, 100% { box-shadow: 0 0 24px color-mix(in srgb, var(--brand) 55%, transparent), 0 0 48px color-mix(in srgb, var(--purple) 24%, transparent), inset 0 1px 0 #ffffff66; }
+  50% { box-shadow: 0 0 36px color-mix(in srgb, var(--brand) 82%, transparent), 0 0 72px color-mix(in srgb, var(--purple) 44%, transparent), inset 0 1px 0 #ffffff88; }
 }
 .hub-node small {
   color: var(--muted);
@@ -1635,6 +1638,7 @@ html:has(.intro:not(.is-closing)) {
   }
   .hub {
     max-width: none;
+    width: min(100%, 500px);
   }
   .section {
     padding: 72px 0;
@@ -1696,6 +1700,15 @@ html:has(.intro:not(.is-closing)) {
   .hero {
     padding-top: 28px;
   }
+  .hub { width: 100%; aspect-ratio: 500 / 500; }
+  .hub-node { width: 48%; padding: 12px 10px; column-gap: 8px; }
+  .hub-node-1 { left: 26%; top: 2%; }
+  .hub-node-2 { left: 0; bottom: 2%; }
+  .hub-node-3 { right: 0; bottom: 2%; }
+  .hub-node strong { font-size: 16px; }
+  .hub-node small { font-size: 10px; }
+  .hub-node span { font-size: 11px; }
+  .hub-core { top: 49%; font-size: 12px; padding: 12px 16px; }
   .hero-topline .eyebrow {
     font-size: 12px;
     letter-spacing: 0.08em;
@@ -1778,10 +1791,12 @@ html:has(.intro:not(.is-closing)) {
 @media (prefers-reduced-motion: reduce) {
   .hub-core,
   .hub-node,
-  .hub::before {
+  .hub::before,
+  .hub-traveler {
     animation: none !important;
     opacity: 1;
   }
+  .hub-orbit-path { animation: none; }
   html {
     scroll-behavior: auto;
   }
