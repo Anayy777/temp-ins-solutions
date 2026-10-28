@@ -80,13 +80,21 @@ export function Partners() {
 
   return (
     <section className="partners-section" aria-labelledby="partners-title">
+      <div className="partner-sky" aria-hidden="true">
+        <i /><i /><i /><i /><i /><i />
+      </div>
       <div className="container partner-heading">
-        <h2 className="eyebrow" id="partners-title">
-          Our network
-        </h2>
-        <span>Organizations and platforms we work alongside.</span>
+        <div>
+          <h2 className="eyebrow" id="partners-title">
+            Our network
+          </h2>
+          <p className="partner-title">
+            Organizations and platforms we <em>work alongside.</em>
+          </p>
+        </div>
       </div>
       <div className="partner-marquee">
+        <div className="partner-wire" aria-hidden="true" />
         <Row items={upper} />
         <Row items={lower} reverse />
       </div>
