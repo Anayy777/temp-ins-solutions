@@ -574,7 +574,7 @@ dd {
 .partners-section {
   position: relative;
   overflow: hidden;
-  padding: 72px 0 80px;
+  padding: 72px 0 30px;
   border-top: 1px solid var(--line);
 }
 .partners-section > * { position: relative; z-index: 1; }
@@ -600,7 +600,7 @@ dd {
   align-items: flex-end;
   justify-content: space-between;
   gap: 16px;
-  margin-bottom: 44px;
+  margin-bottom: 30px;
 }
 .partner-heading .eyebrow {
   margin: 0 0 12px;
@@ -638,14 +638,14 @@ dd {
   --speed-a: 12s;
   --speed-b: 22s;
   --fade: 72px;
-  --row-gap: 40px;
+  --row-gap: 80px; /* twice the 40px used above and below, so the line sits mid-way */
   --logo-h: 44px;
   --logo-w: 140px;
   --tile-w: 210px;
   --tile-h: 104px;
   position: relative;
   overflow: hidden;
-  padding-block: 14px;
+  padding-block: 10px;
 }
 /* A data stream runs between the two rows. */
 .partner-wire {
@@ -1837,7 +1837,7 @@ html:has(.intro:not(.is-closing)) {
     --speed-a: 9s;
     --speed-b: 18s;
     --fade: 28px;
-    --row-gap: 26px;
+    --row-gap: 48px;
     --logo-h: 30px;
     --logo-w: 100px;
     --tile-w: 142px;
@@ -1847,12 +1847,12 @@ html:has(.intro:not(.is-closing)) {
     border-radius: 16px;
   }
   .partners-section {
-    padding: 48px 0;
+    padding: 48px 0 14px;
   }
   .partner-heading {
     flex-direction: column;
     align-items: flex-start;
-    margin-bottom: 28px;
+    margin-bottom: 14px;
   }
   .offerings {
     column-gap: 14px;
