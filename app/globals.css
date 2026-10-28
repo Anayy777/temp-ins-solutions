@@ -597,18 +597,33 @@ dd {
 .partner-sky i:nth-child(6) { left: 93%; top: 28%; animation-delay: -7s; width: 4px; height: 4px; }
 .partner-heading {
   display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 16px;
+  justify-content: center;
+  text-align: center;
   margin-bottom: 30px;
 }
+/* Glowing rules either side of the eyebrow fill the width. */
 .partner-heading .eyebrow {
-  margin: 0 0 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin: 0 0 14px;
   font-size: 12px;
 }
+.partner-heading .eyebrow::before,
+.partner-heading .eyebrow::after {
+  content: "";
+  width: min(18vw, 180px);
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, var(--brand));
+  box-shadow: 0 0 10px var(--brand);
+}
+.partner-heading .eyebrow::after { transform: scaleX(-1); }
 .partner-title {
   margin: 0;
-  max-width: 560px;
+  max-width: 620px;
+  margin-inline: auto;
   font-size: clamp(26px, 3.4vw, 40px);
   font-weight: 700;
   line-height: 1.12;
@@ -1761,11 +1776,6 @@ html:has(.intro:not(.is-closing)) {
     flex-direction: column;
     gap: 18px;
   }
-  .partner-heading {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 8px;
-  }
   .footer-columns {
     grid-template-columns: 1fr 1fr;
     gap: 28px 20px;
@@ -1850,9 +1860,11 @@ html:has(.intro:not(.is-closing)) {
     padding: 48px 0 14px;
   }
   .partner-heading {
-    flex-direction: column;
-    align-items: flex-start;
     margin-bottom: 14px;
+  }
+  .partner-heading .eyebrow::before,
+  .partner-heading .eyebrow::after {
+    width: 36px;
   }
   .offerings {
     column-gap: 14px;
