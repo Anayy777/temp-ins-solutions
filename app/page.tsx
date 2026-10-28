@@ -1,6 +1,7 @@
 import { Intro } from "@/components/intro";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
+import { HeroGlow } from "@/components/hero-glow";
 import { Hero } from "@/components/sections/hero";
 import { Showcase } from "@/components/sections/showcase";
 import { ProductBriefs } from "@/components/sections/product-briefs";
@@ -21,8 +22,11 @@ export default function Home() {
       </a>
       <Header />
       <main id="main-content" tabIndex={-1}>
-        <Hero />
-        <ServiceMotion />
+        <div className="hero-shell">
+          <HeroGlow />
+          <Hero />
+          <ServiceMotion />
+        </div>
         <Showcase />
         <ProductBriefs />
         <About />

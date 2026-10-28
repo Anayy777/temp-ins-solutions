@@ -176,6 +176,24 @@ dd {
   z-index: 20;
   backdrop-filter: blur(14px);
 }
+/* The header floats over the dark hero, so it keeps the dark palette in both themes. */
+.header {
+  --purple: #bb8cff;
+  --deep: #fff;
+  --ink: #f3ecfb;
+  --line: #ffffff2e;
+  --soft: #ffffff1a;
+  --border-strong: #ffffff55;
+  --surface: #1b1129;
+  --shadow: #00000066;
+  background: rgba(18, 10, 29, 0.55);
+  border-bottom-color: #ffffff1f;
+  color: var(--ink);
+}
+.header .logo-light { display: none; }
+.header .logo-dark { display: block; }
+.header .button { background: #fff; color: #2a1348; border-color: #fff; }
+.header .button:hover { background: #f0e4ff; border-color: #f0e4ff; }
 .header-inner {
   display: flex;
   height: 100%;
@@ -296,11 +314,65 @@ dd {
 }
 
 /* Hero */
-.hero {
-  background: var(--surface-alt);
-  padding-top: 40px;
+/* One dark stage behind the nav bar, hero and capability strip, lit by the cursor. */
+.hero-shell {
+  position: relative;
+  isolation: isolate;
+  margin-top: calc(var(--header-h) * -1);
+  border-radius: 0 0 28px 28px;
   overflow: hidden;
+  color: #fff;
+  /* Dark at the top left, lit from the lower right, in the brand violet. */
+  background:
+    radial-gradient(90% 70% at 12% 0%, #0c0615 0%, transparent 70%),
+    linear-gradient(135deg, #0f0719 0%, #1c0a33 42%, #3d1478 100%);
 }
+.hero { padding-top: 40px; }
+.hero > .container,
+.hero-shell > .service-motion { position: relative; z-index: 1; }
+.hero-bg { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+/* The cursor-driven light: a large soft violet-to-pink orb. */
+.hero-glow {
+  position: absolute;
+  left: 0; top: 0;
+  width: 1100px; height: 1100px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #c58bffcc 0%, #8600ffaa 22%, #6528a488 42%, transparent 68%);
+  filter: blur(30px);
+  will-change: transform;
+}
+/* A slower second light drifts on its own so the background is never still. */
+.hero-drift {
+  position: absolute;
+  right: -10%; bottom: -30%;
+  width: 70%; height: 90%;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ff7ad966, #8600ff44 45%, transparent 70%);
+  filter: blur(50px);
+  animation: hero-drift 14s ease-in-out infinite alternate;
+}
+.hero-grain {
+  position: absolute;
+  inset: 0;
+  opacity: .22;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+@media (max-width: 720px) {
+  .hero-shell { border-radius: 0 0 20px 20px; }
+  .hero-glow { width: 680px; height: 680px; }
+}
+@keyframes hero-drift { to { transform: translate(-14%, -12%) scale(1.15); } }
+.hero h1 { color: #fff; }
+.hero h1 em { color: #d9b8ff; }
+.hero-copy > p { color: #ffffffd6; }
+.hero .eyebrow,
+.hero-note { color: #ffffffcc; }
+.hero .eyebrow i { background: #c58bff; box-shadow: 0 0 10px #c58bff; }
+.hero .button { background: #fff; color: #2a1348; border-color: #fff; }
+.hero .button:hover { background: #f0e4ff; border-color: #f0e4ff; }
+.hero .button.secondary { background: #ffffff14; color: #fff; border-color: #ffffff55; backdrop-filter: blur(6px); }
+.hero .button.secondary:hover { background: #ffffff26; border-color: #fff; }
 .hero-topline {
   display: flex;
   align-items: center;
@@ -351,8 +423,7 @@ dd {
 }
 .service-motion {
   overflow: hidden;
-  padding: 22px 0;
-  background: var(--surface-alt);
+  padding: 22px 0 28px;
 }
 .service-motion-row { overflow: hidden; }
 .service-motion-track {
@@ -368,16 +439,16 @@ dd {
   align-items: center;
   gap: 10px;
   padding: 8px 18px;
-  border: 1px solid var(--border-soft);
+  border: 1px solid #ffffff30;
   border-radius: 999px;
-  background: var(--surface);
-  box-shadow: 0 5px 14px var(--shadow);
-  color: var(--ink);
+  background: #ffffff14;
+  backdrop-filter: blur(6px);
+  color: #fff;
   white-space: nowrap;
   font-size: 14px;
   font-weight: 700;
 }
-.service-motion-chip > span { color: var(--purple); font-size: 18px; line-height: 1; }
+.service-motion-chip > span { color: #d9b8ff; font-size: 18px; line-height: 1; }
 @keyframes service-marquee { to { transform: translateX(-50%); } }
 .ad-stage {
   position: relative;
