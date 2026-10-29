@@ -13,7 +13,7 @@ export function Hero() {
         <div className="hero-layout">
           <div className="hero-copy">
             <h1>
-              Adtech, communication and enterprise AI, <em>connected.</em>
+              Adtech, Communication and Enterprise AI, <em>connected.</em>
             </h1>
             <p>
               Insight Buzz helps organizations turn data into intelligence,
