@@ -12,8 +12,8 @@ import {
   type MotionValue,
 } from "motion/react";
 import { usePinExit } from "@/components/pin-exit";
-import { ProductLink, useOrderedProducts } from "@/components/product-selection";
-import type { Product } from "@/lib/product-order";
+import { ProductLink } from "@/components/product-selection";
+import { orderedProducts, type Product } from "@/lib/product-order";
 
 type Range = [number, number];
 
@@ -40,6 +40,9 @@ const spans: Range[] = [
   [at(116), at(307)],
   [at(307), at(pinned - exitLength)],
 ];
+/** Fixed order, unaffected by the product a visitor picks elsewhere on the page. */
+const scenes = orderedProducts(null);
+
 /** Evens out wheel notches and trackpad flicks without a noticeable lag. */
 const smoothing = { stiffness: 120, damping: 30, mass: 0.5, restDelta: 0.0001 };
 
@@ -151,8 +154,6 @@ function StepBar({ progress, span }: { progress: MotionValue<number>; span: Rang
 export function Showcase() {
   const track = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
-  // Shares the visitor's chosen order with the product descriptions below.
-  const scenes = useOrderedProducts();
 
   // Entrance: from the section's top meeting the bottom of the screen until it pins.
   const { scrollYProgress: rawEnter } = useScroll({
@@ -204,10 +205,8 @@ export function Showcase() {
           <div className="showcase-sticky">
             <motion.div className="showcase-frame" style={{ clipPath: frameClip, y: exitY }}>
               {scenes.map((s, i) => (
-                // Keyed by slot too: a reorder remounts the scene so its
-                // scroll ranges are rebuilt rather than reused.
                 <Scene
-                  key={`${i}-${s.id}`}
+                  key={s.id}
                   solution={s}
                   index={i}
                   progress={progress}
