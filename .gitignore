@@ -40,5 +40,23 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# large source media kept locally only
-/assets/*.mp4
+# editors / OS
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp
+Thumbs.db
+
+# logs
+*.log
+
+# local Claude Code settings
+.claude/settings.local.json
+
+# source media, partner logos and design references kept locally only
+# (files the site serves live in /public and stay tracked)
+/assets/
+/partners/
+/references/
+/footer-ref/
+/services-ref/
