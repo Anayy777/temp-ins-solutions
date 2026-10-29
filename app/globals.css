@@ -1722,16 +1722,25 @@ html:has(.intro:not(.is-closing)) {
   font-weight: 600;
 }
 .intro-sound {
-  min-height: 44px;
-  padding: 10px 20px;
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
   border: 1px solid var(--deep);
-  border-radius: 999px;
+  border-radius: 50%;
   background: #ffffffcc;
   color: var(--deep);
-  font: inherit;
-  font-size: 14px;
-  font-weight: 600;
   cursor: pointer;
+}
+.intro-sound svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 .intro-sound:hover {
   background: #fff;
