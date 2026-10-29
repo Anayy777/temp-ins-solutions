@@ -1,7 +1,8 @@
 import Image from "next/image";
 import { ProductLink } from "@/components/product-selection";
 import { SocialIcon } from "@/components/social-icon";
-import { company, policies, socials, solutions } from "@/lib/site";
+import { orderedProducts } from "@/lib/product-order";
+import { company, policies, socials } from "@/lib/site";
 
 export function Footer() {
   return (
@@ -42,7 +43,7 @@ export function Footer() {
           </div>
           <div>
             <h2>Services</h2>
-            {solutions.map((item) => (
+            {orderedProducts(null).map((item) => (
               <ProductLink key={item.id} id={item.id}>
                 {item.category}
               </ProductLink>
