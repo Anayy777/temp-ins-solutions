@@ -1,99 +1,102 @@
 "use client";
+import Image from "next/image";
 import { selectProduct, useProductSelection } from "@/components/product-selection";
 import { solutions } from "@/lib/site";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const hubOrder = ["adtech", "communication", "enterprise-ai"] as const;
 const hubSolutions = hubOrder.map((id) => solutions.find((solution) => solution.id === id)!);
 
-const reachLine = "M0 150 C40 140 60 118 100 122 S160 86 200 90 S262 52 300 56 S350 24 400 14";
 
 export function HeroHub() {
   const { selected } = useProductSelection();
   const [revealed, setRevealed] = useState(false);
-  const [impressions, setImpressions] = useState(2480000);
+  const stage = useRef<HTMLDivElement>(null);
+
   useEffect(() => {
     const reveal = () => setRevealed(true);
     if (document.documentElement.dataset.intro === "skip") reveal();
     window.addEventListener("insight-intro-finished", reveal, { once: true });
     return () => window.removeEventListener("insight-intro-finished", reveal);
   }, []);
+
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const tick = setInterval(
-      () => setImpressions((n) => n + 40 + Math.floor(Math.random() * 180)),
-      900,
-    );
-    return () => clearInterval(tick);
+    const el = stage.current;
+    if (!el) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce), (pointer: coarse)").matches) return;
+    let frame = 0;
+    const move = (e: PointerEvent) => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        el.style.setProperty("--px", ((e.clientX / window.innerWidth) * 2 - 1).toFixed(3));
+        el.style.setProperty("--py", ((e.clientY / window.innerHeight) * 2 - 1).toFixed(3));
+      });
+    };
+    document.addEventListener("pointermove", move);
+    return () => {
+      cancelAnimationFrame(frame);
+      document.removeEventListener("pointermove", move);
+    };
   }, []);
 
   return (
-    <div className={`ad-stage${revealed ? " is-revealed" : ""}`}>
-      <div className="ad-rings" aria-hidden="true">
-        <i /><i /><i />
-      </div>
+    <div ref={stage} className={`gx${revealed ? " is-revealed" : ""}`}>
+      <span className="gx-layer gx-lens-small" style={{ "--depth": 34 } as React.CSSProperties} aria-hidden="true">
+        <i />
+      </span>
+      <span className="gx-layer gx-ring" style={{ "--depth": 12 } as React.CSSProperties} aria-hidden="true">
+        <i />
+      </span>
 
-      <div className="ad-panel" aria-hidden="true">
-        <div className="ad-panel-top">
-          <span className="ad-live"><i /> Live campaign</span>
-          <span className="ad-panel-tag">Reach · 7 days</span>
-        </div>
-        <div className="ad-impressions">
-          <strong>{impressions.toLocaleString("en-IN")}</strong>
-          <small>impressions served</small>
-        </div>
-        <svg className="ad-chart" viewBox="0 0 400 170" preserveAspectRatio="none">
-          <defs>
-            <linearGradient id="ad-fill" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stopColor="#c58bff" stopOpacity=".55" />
-              <stop offset="1" stopColor="#8600ff" stopOpacity="0" />
-            </linearGradient>
-            <linearGradient id="ad-stroke" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0" stopColor="#8f5bff" />
-              <stop offset="1" stopColor="#ff7ad9" />
-            </linearGradient>
-          </defs>
-          {[40, 80, 120].map((y) => (
-            <line key={y} x1="0" x2="400" y1={y} y2={y} className="ad-grid" />
-          ))}
-          <path d={`${reachLine} L400 170 L0 170 Z`} className="ad-area" fill="url(#ad-fill)" />
-          <path d={reachLine} className="ad-line" stroke="url(#ad-stroke)" pathLength={1} />
-          <circle cx="400" cy="14" r="5" className="ad-dot" />
-        </svg>
-        <div className="ad-kpis">
-          <div><strong>4.9%</strong><small>CTR</small></div>
-          <div><strong>3.8×</strong><small>ROAS</small></div>
-          <div><strong>10+</strong><small>Countries</small></div>
+      <svg className="gx-links" viewBox="0 0 600 640" preserveAspectRatio="none" aria-hidden="true">
+        {["M150 330 C260 250 300 140 360 110", "M150 330 C260 320 320 330 390 320", "M150 330 C230 420 260 500 320 520"].map(
+          (d) => (
+            <g key={d}>
+              <path d={d} className="gx-link" />
+              <circle r="4" className="gx-spark">
+                <animateMotion path={d} dur="3.2s" repeatCount="indefinite" />
+              </circle>
+            </g>
+          ),
+        )}
+      </svg>
+
+      <div className="gx-layer gx-core" style={{ "--depth": 16 } as React.CSSProperties} aria-hidden="true">
+        <div className="gx-core-float">
+          <span className="gx-core-spin" />
+          <span className="gx-core-glass">
+            <Image src="/media/logo-dark.png" alt="" width={1086} height={309} className="gx-logo" />
+          </span>
+          <span className="gx-core-orbit"><i /></span>
         </div>
       </div>
 
-      <div className="ad-float ad-float-video" aria-hidden="true">
-        <span className="ad-play" />
-        <div><strong>Video ad</strong><small>82% completion</small></div>
-      </div>
-      <div className="ad-float ad-float-banner" aria-hidden="true">
-        <span className="ad-bars"><i /><i /><i /><i /></span>
-        <div><strong>Display</strong><small>+24% reach</small></div>
-      </div>
-      <div className="ad-float ad-float-mobile" aria-hidden="true">
-        <span className="ad-phone"><i /></span>
-        <div><strong>Mobile</strong><small>Sponsored</small></div>
-      </div>
+      <span className="gx-layer gx-orb" style={{ "--depth": 46 } as React.CSSProperties} aria-hidden="true" />
 
-      <nav className="ad-products" aria-label="Choose a product to explore first">
+      <nav className="gx-cards" aria-label="Choose a product to explore first">
         {hubSolutions.map((s, i) => (
-          <button
+          <div
             key={s.id}
-            type="button"
-            className="ad-product"
-            style={{ animationDelay: `${900 + i * 200}ms` }}
-            aria-pressed={selected === s.id}
-            onClick={() => selectProduct(s.id)}
+            className={`gx-layer gx-card gx-card-${i + 1}`}
+            style={{ "--depth": 22 + i * 8 } as React.CSSProperties}
           >
-            <small>0{i + 1}</small>
-            <strong>{s.pillar}</strong>
-            <span>{s.product}</span>
-          </button>
+            <div className="gx-card-float">
+              <button
+                type="button"
+                className="gx-slab"
+                aria-pressed={selected === s.id}
+                onClick={() => selectProduct(s.id)}
+              >
+                <span className="gx-slab-top">
+                  <small>0{i + 1}</small>
+                  <em>{s.pillar}</em>
+                </span>
+                <strong>{s.product}</strong>
+                <span className="gx-slab-line">{s.short}</span>
+                <span className="gx-slab-go" aria-hidden="true">→</span>
+              </button>
+            </div>
+          </div>
         ))}
       </nav>
     </div>
