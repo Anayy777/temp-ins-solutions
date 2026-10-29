@@ -824,9 +824,8 @@ dd {
 /* A data stream runs between the two rows. */
 .partner-wire {
   position: absolute;
-  left: 0; right: 0; top: 50%;
+  left: 0; right: 0; top: calc(50% - 1px);
   height: 2px;
-  transform: translateY(-50%);
   background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--purple) 60%, transparent) 0 8px, transparent 8px 18px);
   opacity: .7;
 }
@@ -869,6 +868,8 @@ dd {
   display: flex;
   width: max-content;
   gap: var(--gap);
+  /* Starts left of the screen, so sliding in from the left never shows a bare edge. */
+  margin-left: -300px;
 }
 .partner-row + .partner-row {
   margin-top: var(--row-gap);

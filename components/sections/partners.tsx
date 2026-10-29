@@ -1,4 +1,14 @@
+"use client";
 import Image from "next/image";
+import { useRef } from "react";
+import {
+  motion,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+  useTransform,
+  type MotionValue,
+} from "motion/react";
 import { partners } from "@/lib/site";
 
 type Partner = (typeof partners)[number];
@@ -59,18 +69,23 @@ const PASSES = 3;
 function Row({
   items,
   reverse,
+  x,
 }: {
   items: readonly Partner[];
   reverse?: boolean;
+  x: MotionValue<number>;
 }) {
   return (
-    <div className={`partner-row ${reverse ? "is-reverse" : ""}`}>
+    <motion.div className={`partner-row ${reverse ? "is-reverse" : ""}`} style={{ x }}>
       {Array.from({ length: PASSES }, (_, i) => (
         <Track key={i} items={items} clone={i > 0} />
       ))}
-    </div>
+    </motion.div>
   );
 }
+
+/** Springy enough to glide, damped enough to come to rest without bouncing. */
+const settle = { stiffness: 70, damping: 22, mass: 0.7, restDelta: 0.0005 };
 
 export function Partners() {
   // Half the partners travel left, the other half right.
@@ -78,12 +93,31 @@ export function Partners() {
   const upper = partners.slice(0, half);
   const lower = partners.slice(half);
 
+  // Scroll-driven arrival: from the section entering the screen until its end
+  // reaches the bottom of the screen. The spring makes everything glide and
+  // then ease to a stop as the visitor reaches the end of the section.
+  const section = useRef<HTMLElement>(null);
+  const still = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: section, offset: ["start end", "end end"] });
+  const smooth = useSpring(scrollYProgress, settle);
+  const p = useTransform(smooth, (v) => (still ? 1 : v));
+  const upperX = useTransform(p, [0, 1], [-260, 0]);
+  const lowerX = useTransform(p, [0, 1], [260, 0]);
+  const headY = useTransform(p, [0, 0.7], [48, 0]);
+  const headOpacity = useTransform(p, [0.05, 0.55], [0, 1]);
+  const headScale = useTransform(p, [0, 0.7], [0.94, 1]);
+  const wire = useTransform(p, [0.25, 1], [0, 1]);
+  const lift = useTransform(p, [0, 1], [60, 0]);
+
   return (
-    <section className="partners-section" aria-labelledby="partners-title">
+    <section ref={section} className="partners-section" aria-labelledby="partners-title">
       <div className="partner-sky" aria-hidden="true">
         <i /><i /><i /><i /><i /><i />
       </div>
-      <div className="container partner-heading">
+      <motion.div
+        className="container partner-heading"
+        style={{ y: headY, opacity: headOpacity, scale: headScale }}
+      >
         <div>
           <h2 className="eyebrow" id="partners-title">
             Our network
@@ -92,12 +126,12 @@ export function Partners() {
             Organizations and platforms we <em>work alongside.</em>
           </p>
         </div>
-      </div>
-      <div className="partner-marquee">
-        <div className="partner-wire" aria-hidden="true" />
-        <Row items={upper} />
-        <Row items={lower} reverse />
-      </div>
+      </motion.div>
+      <motion.div className="partner-marquee" style={{ y: lift }}>
+        <motion.div className="partner-wire" style={{ scaleX: wire }} aria-hidden="true" />
+        <Row items={upper} x={upperX} />
+        <Row items={lower} reverse x={lowerX} />
+      </motion.div>
     </section>
   );
 }
