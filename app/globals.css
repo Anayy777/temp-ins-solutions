@@ -192,8 +192,18 @@ dd {
 }
 .header .logo-light { display: none; }
 .header .logo-dark { display: block; }
-.header .button { background: #fff; color: #2a1348; border-color: #fff; }
-.header .button:hover { background: #f0e4ff; border-color: #f0e4ff; }
+/* Brand violet rather than white, so the button sits in the dark nav instead of on it. */
+.header .button {
+  background: linear-gradient(135deg, #8600ff, #6528a4);
+  color: #fff;
+  border-color: #ffffff26;
+  box-shadow: 0 6px 20px -8px #8600ffaa;
+}
+.header .button:hover {
+  background: linear-gradient(135deg, #9a2bff, #7432bd);
+  border-color: #ffffff40;
+  box-shadow: 0 8px 26px -8px #b06cffcc;
+}
 .header-inner {
   display: flex;
   height: 100%;
