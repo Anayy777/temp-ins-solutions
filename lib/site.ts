@@ -149,7 +149,7 @@ export const partners = [
   { name: "IRCTC", file: "irctc-3", scale: 1.3, dark: true },
   { name: "Paytm", file: "paytm-3", scale: 2.0 , dark: true },
   { name: "NFDC", file: "nfdc-4", scale: 0.8, dark: true },
-  { name: "BIS", file: "bis-3", scale: 1.05, dark: true },
+  { name: "Google", file: "google", scale: 1.1 },
 ] as const;
 
 export const statistics = [
