@@ -140,12 +140,12 @@ export const differentiators = [
  *  `dark` marks logos with a dark-mode variant in /partners/dark: no white
  *  backdrop, with dark ink lightened to read on the dark background. */
 export const partners = [
-  { name: "RailTel", file: "railtel-4", scale: 1.25, dark: true },
+  { name: "Microsoft", file: "microsoft", scale: 1.05, dark: true },
   { name: "Jio" , file: "jio-2", scale: 1.15 },
   { name: "Meta", file: "meta-2", scale: 1.5, dark: true },
   { name: "Amazon Prime", file: "amazon-prime-2", scale: 0.93 },
   { name: "JioHotstar", file: "jio-hotstar-3", scale: 1.15 },
-  { name: "Microsoft", file: "microsoft", scale: 1.05, dark: true },
+  { name: "RailTel", file: "railtel-4", scale: 1.25, dark: true },
   { name: "IRCTC", file: "irctc-3", scale: 1.3, dark: true },
   { name: "Paytm", file: "paytm-3", scale: 2.0 , dark: true },
   { name: "Amazon", file: "amazon", scale: 1.05, dark: true },
