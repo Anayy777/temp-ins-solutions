@@ -110,7 +110,12 @@ export function Partners() {
   const lift = useTransform(p, [0, 1], [60, 0]);
 
   return (
-    <section ref={section} className="partners-section" aria-labelledby="partners-title">
+    <section
+      ref={section}
+      className="partners-section"
+      aria-labelledby="partners-title"
+      data-pause-offscreen
+    >
       <div className="partner-sky" aria-hidden="true">
         <i /><i /><i /><i /><i /><i />
       </div>

@@ -145,10 +145,10 @@ export const partners = [
   { name: "Meta", file: "meta-2", scale: 1.5, dark: true },
   { name: "Amazon Prime", file: "amazon-prime-2", scale: 0.93 },
   { name: "JioHotstar", file: "jio-hotstar-3", scale: 1.15 },
-  { name: "MX Player", file: "mx-player-6"  , scale: 1.5, dark: true },
+  { name: "Microsoft", file: "microsoft", scale: 1.05, dark: true },
   { name: "IRCTC", file: "irctc-3", scale: 1.3, dark: true },
   { name: "Paytm", file: "paytm-3", scale: 2.0 , dark: true },
-  { name: "NFDC", file: "nfdc-4", scale: 0.8, dark: true },
+  { name: "Amazon", file: "amazon", scale: 1.05, dark: true },
   { name: "Google", file: "google", scale: 1.1 },
 ] as const;
 

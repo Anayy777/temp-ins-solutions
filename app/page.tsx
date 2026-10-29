@@ -2,6 +2,7 @@ import { Intro } from "@/components/intro";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { HeroGlow } from "@/components/hero-glow";
+import { PauseOffscreen } from "@/components/pause-offscreen";
 import { Hero } from "@/components/sections/hero";
 import { Showcase } from "@/components/sections/showcase";
 import { ProductBriefs } from "@/components/sections/product-briefs";
@@ -22,7 +23,7 @@ export default function Home() {
       </a>
       <Header />
       <main id="main-content" tabIndex={-1}>
-        <div className="hero-shell">
+        <div className="hero-shell" data-pause-offscreen>
           <HeroGlow />
           <Hero />
           <ServiceMotion />
@@ -37,6 +38,7 @@ export default function Home() {
         <Impact />
       </main>
       <Footer />
+      <PauseOffscreen />
     </>
   );
 }

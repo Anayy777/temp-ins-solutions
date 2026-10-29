@@ -323,6 +323,14 @@ dd {
   padding: 10px 20px;
 }
 
+/* Areas scrolled out of view stop their loops (see components/pause-offscreen.tsx). */
+.is-offscreen,
+.is-offscreen *,
+.is-offscreen *::before,
+.is-offscreen *::after {
+  animation-play-state: paused !important;
+}
+
 /* Hero */
 /* One dark stage behind the nav bar, hero and capability strip, lit by the cursor. */
 .hero-shell {
@@ -381,7 +389,7 @@ dd {
 .hero .eyebrow i { background: #c58bff; box-shadow: 0 0 10px #c58bff; }
 .hero .button { background: #fff; color: #2a1348; border-color: #fff; }
 .hero .button:hover { background: #f0e4ff; border-color: #f0e4ff; }
-.hero .button.secondary { background: #ffffff14; color: #fff; border-color: #ffffff55; backdrop-filter: blur(6px); }
+.hero .button.secondary { background: #ffffff14; color: #fff; border-color: #ffffff55; }
 .hero .button.secondary:hover { background: #ffffff26; border-color: #fff; }
 .hero-topline {
   display: flex;
@@ -452,7 +460,6 @@ dd {
   border: 1px solid #ffffff30;
   border-radius: 999px;
   background: #ffffff14;
-  backdrop-filter: blur(6px);
   color: #fff;
   white-space: nowrap;
   font-size: 14px;
@@ -525,7 +532,6 @@ dd {
   border-radius: 50%;
   border: 1px solid #ffffff38;
   background: linear-gradient(160deg, #ffffff14, #8600ff22);
-  backdrop-filter: blur(6px);
   overflow: hidden;
   animation: gx-bob 6s ease-in-out -2s infinite;
 }
