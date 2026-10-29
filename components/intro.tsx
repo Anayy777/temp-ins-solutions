@@ -72,17 +72,25 @@ export function Intro() {
     const guardTimer = setTimeout(() => {
       if (!media || media.readyState < 3 || media.paused) setStalled(true);
     }, 5000);
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && finish();
-    document.addEventListener("keydown", onKey);
     const pending = timers.current;
     return () => {
       clearTimeout(guardTimer);
       pending.forEach(clearTimeout);
-      document.removeEventListener("keydown", onKey);
       setPageInert(false);
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  // Escape skips the intro only while it is playing. The component stays
+  // mounted after it ends, so the listener must go with the phase, not unmount;
+  // otherwise later Escape presses (closing a dialog, the menu) would replay
+  // the closing step and pull focus to the main content.
+  useEffect(() => {
+    if (phase !== "playing" || document.documentElement.dataset.intro === "skip") return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && finish();
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [phase]);
 
   if (phase === "done") return null;
 
