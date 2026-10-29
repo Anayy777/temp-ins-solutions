@@ -2,6 +2,7 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { themeSwitching } from "@/lib/theme";
 import { navigation } from "@/lib/site";
 
 export function Header() {
@@ -62,7 +63,7 @@ export function Header() {
             height={309}
           />
         </a>
-        <ThemeToggle />
+        {themeSwitching && <ThemeToggle />}
         <button
           ref={toggle}
           className="menu-toggle"

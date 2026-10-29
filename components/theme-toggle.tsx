@@ -1,15 +1,8 @@
 "use client";
 import { useEffect, useSyncExternalStore } from "react";
+import { themeKey } from "@/lib/theme";
 
 type Theme = "light" | "dark";
-
-export const themeKey = "insight-buzz-theme";
-
-/**
- * Runs before first paint (see the root layout) so the page never flashes the
- * wrong theme. A saved choice wins; otherwise the system setting is used.
- */
-export const themeScript = `try{var t=localStorage.getItem("${themeKey}");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}`;
 
 function current(): Theme {
   return document.documentElement.dataset.theme === "dark" ? "dark" : "light";

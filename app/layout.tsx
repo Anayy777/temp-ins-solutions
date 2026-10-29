@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Manrope } from "next/font/google";
-import { themeScript } from "@/components/theme-toggle";
+import { themeScript, themeSwitching } from "@/lib/theme";
 import { company, socials } from "@/lib/site";
 import "./globals.css";
 
@@ -35,10 +35,12 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#6528a4" },
-    { media: "(prefers-color-scheme: dark)", color: "#120a1d" },
-  ],
+  themeColor: themeSwitching
+    ? [
+        { media: "(prefers-color-scheme: light)", color: "#6528a4" },
+        { media: "(prefers-color-scheme: dark)", color: "#120a1d" },
+      ]
+    : "#120a1d",
 };
 
 const organization = {
@@ -58,7 +60,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={font.variable} suppressHydrationWarning>
+    <html
+      lang="en"
+      className={font.variable}
+      // Dark from the first byte when the theme is fixed, even without JavaScript.
+      data-theme={themeSwitching ? undefined : "dark"}
+      suppressHydrationWarning
+    >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
