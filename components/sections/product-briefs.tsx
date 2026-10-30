@@ -82,7 +82,7 @@ function BriefContent({ product, index }: { product: Product; index: number }) {
           <li key={o}>{o}</li>
         ))}
       </ul>
-      <ProductAction name={product.product} href={product.href} />
+      <ProductAction name={product.product} href={product.href} preview={product.preview} />
     </>
   );
 }

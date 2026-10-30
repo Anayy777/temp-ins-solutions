@@ -61,13 +61,15 @@ export const solutions = [
       "Document Intelligence",
     ],
     href: null,
+    // Shown in the "in development" dialog while there is no live product to link to.
+    preview: { title: "Intelligence in the making.", need: "enterprise AI" },
   },
   {
     id: "communication",
     category: "Communication Solutions",
     pillar: "Conversation",
     product: "BuzzConnect",
-    status: "Live",
+    status: "In development",
     headline: "One platform. Every conversation.",
     short: "Make every conversation count.",
     description:
@@ -88,7 +90,8 @@ export const solutions = [
       "RCS",
       "AI Chatbot / Agents",
     ],
-    href: "https://buzzconnect.insightbuzz.in/",
+    href: null,
+    preview: { title: "Conversations in the making.", need: "messaging and voice" },
   },
   {
     id: "adtech",
@@ -117,6 +120,7 @@ export const solutions = [
       "Transit Media",
     ],
     href: "https://buzzserve.ai/",
+    preview: null,
   },
 ] as const;
 

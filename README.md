@@ -22,4 +22,4 @@ npm run start
 
 The intro uses sessionStorage to run once per browser-tab session. Open a fresh tab session to see it again. Escape and Skip intro dismiss it immediately; navigation and refresh in the same tab do not replay it. The page's complete content is prerendered and remains available without JavaScript.
 
-Contact and demo actions use email/phone. EnterpriseAI shows an in-development dialog. BuzzConnect and BuzzServe open the supplied external destinations. Policies remain on the existing domain; retain those pages when changing production hosting.
+Contact and demo actions use email/phone. EnterpriseAI and BuzzConnect show an in-development dialog. BuzzServe opens its supplied external destination. Policies remain on the existing domain; retain those pages when changing production hosting.

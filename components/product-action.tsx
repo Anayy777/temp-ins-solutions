@@ -4,9 +4,11 @@ import { useRef } from "react";
 export function ProductAction({
   name,
   href,
+  preview,
 }: {
   name: string;
   href: string | null;
+  preview: { title: string; need: string } | null;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
   if (href)
@@ -36,10 +38,10 @@ export function ProductAction({
       >
         <div className="dialog-content">
           <span className="eyebrow">WHAT’S NEXT</span>
-          <h2>Intelligence in the making.</h2>
+          <h2>{preview?.title ?? "Coming soon."}</h2>
           <p>
             {name} is currently in development. Talk to our team about your
-            enterprise AI needs while we prepare for launch.
+            {preview ? ` ${preview.need}` : ""} needs while we prepare for launch.
           </p>
           <a
             className="button"
