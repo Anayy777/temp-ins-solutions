@@ -110,9 +110,11 @@ function Scene({
           : { clipPath: wipe ? clipPath : undefined, scale: sink, borderRadius: radius }
       }
     >
+      {/* Fills the screen around the artwork when it has to be shown whole. */}
+      <div className="showcase-backdrop">
+        <Image src={solution.image} alt="" fill sizes="20vw" />
+      </div>
       <motion.div className="showcase-art" style={{ x: trail, scale: zoom }}>
-        {/* Fills the screen around the artwork when it has to be shown whole. */}
-        <Image className="showcase-backdrop" src={solution.image} alt="" fill sizes="20vw" />
         <Image
           className="showcase-image"
           src={solution.image}
@@ -131,12 +133,15 @@ function Scene({
           aria-hidden="true"
         />
       )}
-      {/* The image carries the same copy as baked-in pixels. */}
-      <div className="sr-only">
+      {/* The image carries the same copy as baked-in pixels. Where the artwork
+          is shown small (portrait screens), the copy is shown beneath it too. */}
+      <div className="showcase-caption">
+        <span className="eyebrow">
+          0{index + 1} · {solution.product}
+        </span>
         <h3>{showcase.title}</h3>
-        <p>
-          {showcase.subtitle} {showcase.body}
-        </p>
+        <p className="showcase-caption-sub">{showcase.subtitle}</p>
+        <p>{showcase.body}</p>
       </div>
     </motion.div>
   );
@@ -200,7 +205,7 @@ export function Showcase() {
           </h2>
         </div>
 
-        {/* Desktop: a full-screen pinned stage that scroll drives through all three scenes. */}
+        {/* A full-screen pinned stage that scroll drives through all three scenes. */}
         <div className="showcase-track" ref={track}>
           <div className="showcase-sticky">
             <motion.div className="showcase-frame" style={{ clipPath: frameClip, y: exitY }}>
@@ -224,7 +229,7 @@ export function Showcase() {
                       >
                         <StepBar progress={progress} span={spans[i]} />
                         <span className="showcase-step-num">0{i + 1}</span>
-                        {s.showcase.title}
+                        <span className="showcase-step-title">{s.showcase.title}</span>
                       </button>
                     </li>
                   ))}
@@ -237,7 +242,7 @@ export function Showcase() {
           </div>
         </div>
 
-        {/* Small screens and reduced motion: readable copy beside cropped artwork. */}
+        {/* Reduced motion and very short screens: readable copy beside cropped artwork. */}
         <div className="container showcase-stack">
           {scenes.map((s, i) => (
             <motion.article

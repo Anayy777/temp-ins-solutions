@@ -9,6 +9,7 @@ const fadeMs = 700;
 const guard = `try{if(sessionStorage.getItem("${seenKey}")||matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.dataset.intro="skip"}catch(e){}`;
 
 const pageSelector = ".skip-link, .header, main, footer";
+const tallScreen = "(max-aspect-ratio: 3/2)";
 
 export function Intro() {
   const video = useRef<HTMLVideoElement>(null);
@@ -108,7 +109,6 @@ export function Intro() {
           className="intro-video"
           playsInline
           preload="auto"
-          poster="/media/intro-v3-poster.webp"
           aria-hidden="true"
           onTimeUpdate={(e) =>
             setProgress(e.currentTarget.currentTime / (e.currentTarget.duration || 1))
@@ -116,6 +116,11 @@ export function Intro() {
           onEnded={finish}
           onError={finish}
         >
+          {/* Phones, tablets and squarish windows get a tall cut that fills the
+              screen without cropping the wordmark. Keep the query in step with
+              the poster switch in globals.css. */}
+          <source src="/media/intro-v3-tall.webm" type="video/webm" media={tallScreen} />
+          <source src="/media/intro-v3-tall.mp4" type="video/mp4" media={tallScreen} />
           <source src="/media/intro-v3.webm" type="video/webm" />
           <source src="/media/intro-v3.mp4" type="video/mp4" />
         </video>
