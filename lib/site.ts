@@ -1,6 +1,6 @@
 export const company = {
   name: "Insight Buzz",
-  url: "https://www.insightbuzz.in",
+  url: "https://www.insightbuzz.ai",
   copyrightYear: 2026,
   email: "support@insightbuzz.in",
   phone: "+91 9971933677",
