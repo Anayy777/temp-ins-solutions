@@ -53,7 +53,9 @@ export function Header() {
             alt="Insight Buzz"
             width={1086}
             height={309}
-            preload
+            // Only the logo that is actually shown is fetched first; with the
+            // theme fixed to dark, that is the white one below.
+            preload={themeSwitching}
           />
           <Image
             className="logo-dark"
@@ -61,6 +63,7 @@ export function Header() {
             alt="Insight Buzz"
             width={1086}
             height={309}
+            preload={!themeSwitching}
           />
         </a>
         {themeSwitching && <ThemeToggle />}
