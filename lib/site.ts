@@ -159,7 +159,7 @@ export const partners = [
   { name: "RailTel", file: "railtel-4", scale: 1.25, dark: true },
   { name: "IRCTC", file: "irctc-3", scale: 1.3, dark: true },
   { name: "Paytm", file: "paytm-3", scale: 2.0 , dark: true },
-  { name: "Amazon", file: "amazon", scale: 1.05, dark: true },
+  { name: "AWS", file: "aws", scale: 1.10, dark: true },
   { name: "Google", file: "google", scale: 1.1 },
 ] as const;
 
