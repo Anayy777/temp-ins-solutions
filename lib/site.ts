@@ -4,7 +4,8 @@ export const company = {
   copyrightYear: 2026,
   email: "support@insightbuzz.in",
   phone: "+91 9971933677",
-  telephone: "+91 9971933677",
+  // Used in tel: links, so no spaces.
+  telephone: "+919971933677",
   locations: "Delhi, Mumbai",
   tagline: "Enterprise AI, communication and adtech, under one roof.",
   about:
@@ -35,8 +36,6 @@ export const policies = [
 export const solutions = [
   {
     id: "enterprise-ai",
-    /** The discipline from the About copy ("Media, Communication, and Technology") this platform carries. */
-    discipline: "Technology",
     category: "Enterprise AI Solutions",
     pillar: "Intelligence",
     product: "EnterpriseAI",
@@ -68,7 +67,6 @@ export const solutions = [
   },
   {
     id: "communication",
-    discipline: "Communication",
     category: "Communication Solutions",
     pillar: "Conversation",
     product: "BuzzConnect",
@@ -98,7 +96,6 @@ export const solutions = [
   },
   {
     id: "adtech",
-    discipline: "Media",
     category: "Adtech Solutions",
     pillar: "Reach",
     product: "BuzzServe",
@@ -131,17 +128,14 @@ export const solutions = [
 /** Differentiators are drawn only from facts already on the site. */
 export const differentiators = [
   {
-    icon: "layers",
     title: "Three disciplines, one team",
     text: "AI, communication and advertising planned together, so data, conversations and reach inform each other.",
   },
   {
-    icon: "build",
     title: "Products we build and run",
     text: "BuzzConnect and BuzzServe are our own platforms, so you work with the people who maintain the technology.",
   },
   {
-    icon: "target",
     title: "Goals first, tools second",
     text: "We start from your business objectives and bring in the channels and technology that serve them.",
   },
@@ -159,7 +153,7 @@ export const partners = [
   { name: "RailTel", file: "railtel-4", scale: 1.25, dark: true },
   { name: "IRCTC", file: "irctc-3", scale: 1.3, dark: true },
   { name: "Paytm", file: "paytm-3", scale: 2.0 , dark: true },
-  { name: "AWS", file: "aws", scale: 1.10, dark: true },
+  { name: "Amazon", file: "amazon", scale: 1.05, dark: true },
   { name: "Google", file: "google", scale: 1.1 },
 ] as const;
 

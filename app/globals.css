@@ -31,8 +31,6 @@
   --glass-line: #ffffff99;
   --glass-shadow: #2a0f4a80;
   --header-h: 84px;
-  /* One screen below the header: the height every navigable section fills. */
-  --screen-h: calc(100vh - var(--header-h));
   --font-sans: "Manrope", Arial, Helvetica, sans-serif;
   color-scheme: light;
 }

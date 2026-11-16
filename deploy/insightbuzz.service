@@ -1,0 +1,21 @@
+# /etc/systemd/system/insightbuzz.service
+# Keeps the site running, restarts it on crash and starts it on boot.
+
+[Unit]
+Description=Insight Buzz website (Next.js)
+After=network.target
+
+[Service]
+Type=simple
+User=deploy
+WorkingDirectory=/var/www/insightbuzz
+Environment=NODE_ENV=production
+# Listens on localhost only; nginx is the public entry point.
+ExecStart=/var/www/insightbuzz/node_modules/.bin/next start -H 127.0.0.1 -p 3000
+Restart=always
+RestartSec=5
+KillSignal=SIGTERM
+TimeoutStopSec=30
+
+[Install]
+WantedBy=multi-user.target
