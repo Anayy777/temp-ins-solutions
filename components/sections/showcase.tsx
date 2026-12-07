@@ -114,6 +114,15 @@ function Scene({
       <div className="showcase-backdrop">
         <Image src={solution.image} alt="" fill sizes="20vw" />
       </div>
+      {/* Wide screens: the artwork's outermost columns, stretched into the strips beside it. */}
+      <div className="showcase-sides">
+        <div>
+          <Image src={solution.image} alt="" fill sizes="20vw" />
+        </div>
+        <div>
+          <Image src={solution.image} alt="" fill sizes="20vw" />
+        </div>
+      </div>
       <motion.div className="showcase-art" style={{ x: trail, scale: zoom }}>
         <Image
           className="showcase-image"

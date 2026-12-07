@@ -1806,6 +1806,51 @@ dd {
     display: block;
   }
 }
+.showcase-sides {
+  display: none;
+}
+/* Screens wider than the 16:9 artwork (most desktops, once the header is
+   taken off) would crop its top and bottom; show it at full height instead,
+   centred over the blurred backdrop, its sides feathered into it. */
+@container (min-aspect-ratio: 16 / 9) {
+  .showcase-art {
+    right: 0;
+    left: 0;
+    width: calc(100cqh * 16 / 9);
+    margin-inline: auto;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent);
+  }
+  /* Each strip shows only the outermost few pixels of the artwork, stretched
+     outwards, so it continues the colours at that edge. It reaches past the
+     scene so the blur doesn't fade into a dark rim. */
+  .showcase-sides {
+    display: block;
+    position: absolute;
+    inset: -40px;
+    filter: blur(20px) saturate(1.1);
+  }
+  .showcase-sides > div {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 50%;
+    overflow: hidden;
+  }
+  .showcase-sides > div:first-child {
+    left: 0;
+  }
+  .showcase-sides > div:last-child {
+    right: 0;
+  }
+  .showcase-sides img {
+    transform: scaleX(25);
+    transform-origin: 0 50%;
+  }
+  .showcase-sides > div:last-child img {
+    transform-origin: 100% 50%;
+  }
+}
 /* Read by screen readers everywhere; shown only where the artwork is small. */
 .showcase-caption {
   position: absolute;
