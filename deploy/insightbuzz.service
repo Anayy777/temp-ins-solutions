@@ -1,5 +1,6 @@
 # /etc/systemd/system/insightbuzz.service
 # Keeps the site running, restarts it on crash and starts it on boot.
+# code changes 1 from dev in the main 
 
 [Unit]
 Description=Insight Buzz website (Next.js)
